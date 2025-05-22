@@ -1,5 +1,5 @@
 html{
-  background-color:rgb(184, 252, 184);
+  background-color:rgb(213, 250, 213);
 }
 
 .quickSand {
@@ -9,4 +9,9 @@ html{
 
 .lora{
   font-family: "Lora", serif;
+}
+.footer-bg{
+  background-image: url(/footer-bg.webp);
+  background-position: center;
+  background-repeat: no-repeat;
 }

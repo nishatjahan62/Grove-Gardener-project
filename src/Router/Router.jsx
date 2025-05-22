@@ -18,25 +18,25 @@ export const Router = createBrowserRouter([
         index: true,
         path: "/",
         element: <Home></Home>,
+        hydrateFallbackElement: <p>loading</p>,
+        loader: () => fetch("../StoryData.json"),
       },
-        {
+      {
         path: "/exploreGardeners",
         element: <ExploreGardeners></ExploreGardeners>,
       },
-        {
-      
+      {
         path: "/browse-tips",
         element: <BrowseTips></BrowseTips>,
       },
-        {
+      {
         path: "/share-a-tip",
         element: <ShareATip></ShareATip>,
       },
-          {
+      {
         path: "/my-tips",
-        element:<MyTips></MyTips>,
+        element: <MyTips></MyTips>,
       },
-
     ],
   },
   {

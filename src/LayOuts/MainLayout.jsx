@@ -5,12 +5,13 @@ import Footer from '../Components/Footer/Footer';
 
 const MainLayout = () => {
     return (
-        <div className=''>
+        <div className='font-[lora]'>
             <Navbar></Navbar>
-            <Outlet></Outlet>
+            <div className='min-h-[calc(100vh-415px)]'> <Outlet></Outlet></div>
+           
             <Footer></Footer>
         </div>
     );
 };
 
-export default MainLayout;
+export default MainLayout; 

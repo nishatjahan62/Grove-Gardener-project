@@ -5,70 +5,60 @@ const Navbar = () => {
   // for large screen
   const NavLinks = (
     <>
-      <ul className="flex items-center justify-center gap-10">
-        <div
-          className="tooltip tooltip-bottom hover:bg-[#C8E6C9] "
-          data-tip="Home"
-        >
+      <ul className="flex items-center justify-center gap-15">
+        <div className="tooltip tooltip-bottom  " data-tip="Home">
           <NavLink
             to="/"
-       className={({ isActive }) =>
-              isActive ? " border-b-3 pb-1 text-green-500 " : "text-[#A1887F]"
+            className={({ isActive }) =>
+              isActive ? " border-b-3 pb-1 text-green-700 " : ""
             }
           >
-            <i class="fa-solid fa-house-chimney text-2xl "></i>
+            <i class="fa-solid fa-house-chimney text-2xl hover:text-green-500 hover:shadow-2xl"></i>
           </NavLink>
         </div>
         <div
-          className="tooltip tooltip-bottom hover:bg-[#C8E6C9]"
+          className="tooltip tooltip-bottom hover:shadow-2xl"
           data-tip="Explore Gardeners"
         >
           <NavLink
             to="/exploreGardeners"
-        className={({ isActive }) =>
-              isActive ? " border-b-3 pb-1 text-green-500 " : "text-[#A1887F]"
+            className={({ isActive }) =>
+              isActive ? " border-b-3 pb-1 text-green-600 " : ""
             }
           >
-            <i class="fa-solid fa-user-plus  text-2xl "></i>
+            <i class="fa-solid fa-user-plus  text-2xl hover:text-green-500 hover:shadow-2xl "></i>
           </NavLink>
         </div>
-        <div
-          className="tooltip tooltip-bottom hover:bg-[#C8E6C9] "
-          data-tip="Browse tips"
-        >
+        <div className="tooltip tooltip-bottom  " data-tip="Browse tips">
           <NavLink
             to="/browse-tips"
-          className={({ isActive }) =>
-              isActive ? " border-b-3 pb-1 text-green-500 " : "text-[#A1887F]"
+            className={({ isActive }) =>
+              isActive ? " border-b-3 pb-1 text-green-600 " : ""
             }
           >
-            <i class="fa-solid fa-book-open-reader text-2xl "></i>
+            <i class="fa-solid fa-book-open-reader text-2xl hover:text-green-500 hover:shadow-2xl "></i>
           </NavLink>
         </div>
-        <div
-          className="tooltip tooltip-bottom "
-          data-tip="share a tip"
-        >
+        <div className="tooltip tooltip-bottom " data-tip="share a tip">
           <NavLink
             to="/share-a-tip"
-          className={({ isActive }) =>
-              isActive ? " border-b-3 pb-1  text-green-500 " : "text-[#A1887F]"
+            className={({ isActive }) =>
+              isActive ? " border-b-3 pb-1  text-green-600 " : ""
             }
           >
-            <i class="fa-solid fa-seedling text-2xl "></i>
+            <i class="fa-solid fa-seedling text-2xl hover:text-green-500 hover:shadow-2xl"></i>
           </NavLink>
         </div>
-        <div
-          className="tooltip tooltip-bottom hover:bg-[#C8E6C9]"
-          data-tip="my tips"
-        >
+        <div className="tooltip tooltip-bottom " data-tip="my tips">
           <NavLink
             to="/my-tips"
             className={({ isActive }) =>
-              isActive ? " border-b-3 pb-1 border-green-700   text-green-500 " : "text-[#A1887F]"
+              isActive
+                ? " border-b-3 pb-1 border-green-700 text-green-600 "
+                : ""
             }
           >
-            <i class="fa-solid fa-user text-2xl"></i>
+            <i class="fa-solid fa-user text-2xl hover:text-green-500 hover:shadow-2xl"></i>
           </NavLink>
         </div>
       </ul>
@@ -86,7 +76,9 @@ const Navbar = () => {
           <NavLink
             to="/"
             className={({ isActive }) =>
-              isActive ? "border-b-2 border-green-800 font-bold text-amber-800 " : ""
+              isActive
+                ? "border-b-2 border-green-800 font-bold text-amber-800 "
+                : ""
             }
           >
             Home
@@ -96,7 +88,9 @@ const Navbar = () => {
           <NavLink
             to="/exploreGardeners"
             className={({ isActive }) =>
-              isActive ? "border-b-2 border-green-800 font-bold text-amber-800 " : ""
+              isActive
+                ? "border-b-2 border-green-800 font-bold text-amber-800 "
+                : ""
             }
           >
             Explore Gardeners
@@ -106,7 +100,9 @@ const Navbar = () => {
           <NavLink
             to="/browse-tips"
             className={({ isActive }) =>
-              isActive ? "border-b-2 border-green-800 text-amber-800  font-bold" : ""
+              isActive
+                ? "border-b-2 border-green-800 text-amber-800  font-bold"
+                : ""
             }
           >
             Browse Tips
@@ -117,7 +113,9 @@ const Navbar = () => {
           <NavLink
             to="/share-a-tip"
             className={({ isActive }) =>
-              isActive ? "border-b-2 border-green-800 font-bold text-amber-800 " : ""
+              isActive
+                ? "border-b-2 border-green-800 font-bold text-amber-800 "
+                : ""
             }
           >
             Share A Tip
@@ -127,7 +125,9 @@ const Navbar = () => {
           <NavLink
             to="/my-tips"
             className={({ isActive }) =>
-              isActive ? "border-b-2 border-green-800 font-bold text-amber-800 " : ""
+              isActive
+                ? "border-b-2 border-green-800 font-bold text-amber-800 "
+                : ""
             }
           >
             My Tips
@@ -139,7 +139,7 @@ const Navbar = () => {
 
   return (
     <div>
-      <div className="navbar bg-green-100 shadow-sm lg:px-10 md:px-7 p-0 pr-5 pl-3">
+      <div className="navbar bg-transparent shadow-sm lg:px-10 md:px-7 p-0 pr-5 pl-3">
         <div className="navbar-start ">
           <div className="dropdown block p-0">
             <div
@@ -160,7 +160,7 @@ const Navbar = () => {
                   strokeLinejoin="round"
                   strokeWidth="2"
                   d="M4 6h16M4 12h8m-8 6h16"
-                />{" "}
+                />
               </svg>
             </div>
             <ul
@@ -170,20 +170,38 @@ const Navbar = () => {
               {NavLinksDropdown}
             </ul>
           </div>
-          <a className="btn btn-ghost text-xl p-0">daisyUI</a>
+          <div>
+            <img className="w-40" src="/logo.png" alt="" />
+          </div>
         </div>
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">{NavLinks}</ul>
         </div>
         <div className="navbar-end">
-         <a href="#_" class="relative px-5 py-2 font-medium text-white group">
-    <span class="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform translate-x-0 -skew-x-12 bg-green-500 group-hover:bg-green-700 group-hover:skew-x-12"></span>
-    <span class="absolute inset-0 w-full h-full transition-all duration-300 ease-out transform skew-x-12 bg-green-700 group-hover:bg-green-500 group-hover:-skew-x-12"></span>
-
-    <span class="absolute bottom-0 left-0 hidden w-10 h-20 transition-all duration-100 ease-out transform -translate-x-8 translate-y-10 bg-green-600 -rotate-12"></span>
-    <span class="absolute bottom-0 right-0 hidden w-10 h-20 transition-all duration-100 ease-out transform translate-x-10 translate-y-8 bg-green-400 -rotate-12"></span>
-    <span class="relative font-bold text-white">Login</span>
-</a>
+          <a
+            href="#_"
+            class="box-border relative z-30 inline-flex items-center justify-center w-auto px-8 py-3 overflow-hidden font-bold text-white transition-all duration-300 bg-green-600 rounded-md cursor-pointer group ring-offset-2 ring-1 ring-green-300 ring-offset-green-200 hover:ring-offset-green-500 ease focus:outline-none"
+          >
+            <span class="absolute bottom-0 right-0 w-8 h-20 -mb-8 -mr-5 transition-all duration-300 ease-out transform rotate-45 translate-x-1 bg-white opacity-10 group-hover:translate-x-0"></span>
+            <span class="absolute top-0 left-0 w-20 h-8 -mt-1 -ml-12 transition-all duration-300 ease-out transform -rotate-45 -translate-x-1 bg-white opacity-10 group-hover:translate-x-0"></span>
+            <span class="relative z-20 flex items-center text-sm">
+              <svg
+                class="relative w-5 h-5 mr-2 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                ></path>
+              </svg>
+          <span className="font-bold text-lg">Login</span>   
+            </span>
+          </a>
         </div>
       </div>
     </div>

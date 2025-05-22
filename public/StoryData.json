@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "name": "Hasan Riaz",
+    "image": "https://i.ibb.co/7hTWLkY/image.png",
+    "title": "Balcony Garden to Local Inspiration",
+    "speciality": "Urban Balcony Gardening",
+    "story": "What began as a few potted herbs on my tiny balcony turned into a full-blown vertical garden. Within months, I was sharing fresh basil and mint with my neighbors. Today, I'm leading community workshops for urban gardening."
+  },
+  {
+    "id": 2,
+    "name": "Fatima Noor",
+    "image": "https://i.ibb.co/DHwR0S8Q/image.png",
+    "title": "Healing Through Gardening",
+    "speciality": "Therapeutic Gardening",
+    "story": "After a difficult time in my life, gardening became my therapy. Watching seeds bloom into flowers gave me a renewed sense of hope. Now I run a healing garden in my neighborhood to help others experience the same peace."
+  },
+  {
+    "id": 3,
+    "name": "Rahul Barman",
+    "image": "https://i.ibb.co/nq5RNSQX/image.png",
+    "title": "Hydroponics at Home",
+    "speciality": "Hydroponic Systems",
+    "story": "Curious about water-efficient gardening, I built a small hydroponic system in my kitchen. I now grow lettuce and herbs year-round, inspiring others in my housing society to do the same."
+  },
+  {
+    "id": 4,
+    "name": "Lima Chowdhury",
+    "image": "https://i.ibb.co/S4CLrv1H/image.png",
+    "title": "From Clay to Compost",
+    "speciality": "Home Composting",
+    "story": "My yard was mostly clay soil, hard to grow anything in. I started composting kitchen waste, and after a year of effort, my garden now overflows with vegetables. Compost changed everything!"
+  },
+  {
+    "id": 5,
+    "name": "Arnav Das",
+    "image": "https://i.ibb.co/Lz7yR0kd/image.png",
+    "title": "School Garden Project",
+    "speciality": "Educational Gardening",
+    "story": "I helped launch a gardening club at my school. Students now grow seasonal veggies and flowers, learning patience, care, and environmental responsibility along the way."
+  },
+  {
+    "id": 6,
+    "name": "Priya Nandi",
+    "image": "https://i.ibb.co/fgZJTq2/image.png",
+    "title": "My Pollinator Paradise",
+    "speciality": "Pollinator-Friendly Planting",
+    "story": "With a focus on pollinator-friendly plants, I transformed my backyard into a haven for bees and butterflies. It's now a local favorite, and I've started offering guided walks to teach others about pollinator gardening."
+  },
+  {
+    "id": 7,
+    "name": "Tariq Islam",
+    "image": "https://i.ibb.co/yKN91wg/image.png",
+    "title": "Terrace Farming Success",
+    "speciality": "Terrace Farming",
+    "story": "Using recycled containers and smart irrigation, I turned my unused terrace into a vegetable farm. We now eat fresh, organic produce every day, and my children are involved too!"
+  },
+  {
+    "id": 8,
+    "name": "Diya Das",
+    "image": "https://i.ibb.co/8DQ8YkQy/image.png",
+    "title": "Zero-Waste Gardening",
+    "speciality": "Sustainable & Zero-Waste Gardening",
+    "story": "Determined to reduce my carbon footprint, I began zero-waste gardening. From reusing containers to vermicomposting, my garden produces almost no waste. It's deeply fulfilling and eco-friendly."
+  },
+  {
+    "id": 9,
+    "name": "Kabir Ahmed",
+    "image": "https://i.ibb.co/ZzSR4S8G/image.png",
+    "title": "Balcony to Business",
+    "speciality": "Green Entrepreneurship",
+    "story": "What started as a personal garden bloomed into a small business. I now sell seedlings, compost, and offer online plant care consultations. It's a dream come true!"
+  }
+]
