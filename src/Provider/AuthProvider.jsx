@@ -32,6 +32,7 @@ const updateUser =(updatedData)=>{
     return updateProfile(auth.currentUser,updatedData)
 } 
 
+
   // Observer  
 useEffect(()=>{
    const unsubscribe= onAuthStateChanged(auth, (currentUser)=>{

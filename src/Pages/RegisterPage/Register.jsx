@@ -1,40 +1,81 @@
-import React, { use } from "react";
-import { Link } from "react-router";
+import React, { use, useState } from "react";
+import { Link, useNavigate } from "react-router";
 import AuthContext from "../../Provider/AuthContext";
 import Swal from "sweetalert2";
 import toast from "react-hot-toast";
 
 const Register = () => {
-    const {createUser,setUser}=use(AuthContext)
+  const { createUser, setUser, updateUser } = use(AuthContext);
+
+  // validation
+  const [error, setError] = useState("");
+  const [nameError, setNameError] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  // navigation to home
+  const navigate = useNavigate();
+
   const handleRegister = (e) => {
     e.preventDefault();
-const form =e.target
-const name = form.name.value
-const email=form.email.value 
-const photo =form.photo.value
-const password = form.password.value
+    const form = e.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const photo = form.photo.value;
+    const password = form.password.value;
+    // name Validation
+    if (name.length < 8) {
+      setNameError("Name must be at least 8 characters")
+      return
+    }else{
+      setNameError("")
+    }
+    // Password validation
+     const upperCase = /[A-Z]/;
+    const lowerCase = /[a-z]/;
+    const specialCharacter=/[!@#$%^&*()_+~`<>?"|:;{}[]]/
 
+    if (password.length < 6) {
+      setPasswordError("password  must be at least 6 character");
+      return;
+    } else if (!upperCase.test(password)) {
+      setPasswordError("PassWord must contain at Least one Uppercase letter");
+        return;
+    } else if (!lowerCase.test(password)) {
+      setPasswordError("PassWord must contain at Least one lowercase letter");
+        return;
+    }
+    else if (!specialCharacter.test(password)) {
+      setPasswordError("PassWord must contain at Least one special character");
+        return;
+    }
+     else {
+      setPasswordError("");
+    }
 
- createUser(email, password)
+    createUser(email, password)
       .then((result) => {
         const user = result.user;
- Swal.fire({
-      title: "Created Account",
-      text: "Your account has been registered successfully. ",
-      icon: "success",
-      draggable: true,
-      confirmButtonText: "OK",
-      customClass: {
-        confirmButton: "custom-button",
-      },
-    });
-          })
-          .catch((error) => {
-            const errorMessage = error.message;
-            toast.error(errorMessage);
-            setUser(user)
-          })
-      }
+         updateUser({displayName:name,photoURL:photo})
+        .then(()=>{
+          setUser({...user,displayName:name,photoURL:photo})
+          navigate("/")
+        })
+        Swal.fire({
+          title: "Created Account",
+          text: "Your account has been registered successfully. ",
+          icon: "success",
+          draggable: true,
+          confirmButtonText: "OK",
+          customClass: {
+            confirmButton: "custom-button",
+          },
+        });
+      })
+      .catch((error) => {
+        const errorMessage = error.message;
+        toast.error(errorMessage);
+        setError(error);
+      });
+  };
   return (
     <div className="flex justify-center items-center min-h-screen font-[lora]">
       <div className="card  border border-green-600 bg-base-100 items-center max-w-sm shrink-0 shadow-2xl mt-30 lg:px-5">
@@ -55,7 +96,7 @@ const password = form.password.value
               placeholder="Name"
               required
             />
-
+  {nameError && <p className='text-red-600'> {nameError}</p> }
             {/* Photo URL */}
             <label className="label focus:border-green-300">PHoto URL</label>
             <input
@@ -75,7 +116,7 @@ const password = form.password.value
               placeholder="Email"
               required
             />
-
+  {error && <p className='text-red-600'> {error}</p> }
             {/* password */}
             <label className="label focus:border-green-300">Password</label>
             <input
@@ -85,6 +126,7 @@ const password = form.password.value
               placeholder="Password"
               required
             />
+              {passwordError && <p className='text-red-600'> {passwordError}</p> }
 
             <div>
               <a className="link link-hover ">Forgot password?</a>
