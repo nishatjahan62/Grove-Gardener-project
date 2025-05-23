@@ -7,6 +7,9 @@ import ExploreGardeners from "../Pages/ExploreGardener/ExploreGardeners";
 import BrowseTips from "../Pages/BrowseTips/BrowseTips";
 import ShareATip from "../Pages/ShareATip/ShareATip";
 import MyTips from "../Pages/MyTips/MyTips";
+import AuthLayout from "../LayOuts/AuthLayout";
+import Login from "../Pages/LoginPage/Login";
+import Register from "../Pages/RegisterPage/Register";
 
 export const Router = createBrowserRouter([
   {
@@ -36,6 +39,20 @@ export const Router = createBrowserRouter([
       {
         path: "/my-tips",
         element: <MyTips></MyTips>,
+      },
+    ],
+  },
+    {
+    path: "/auth",
+    element: <AuthLayout></AuthLayout>,
+    errorElement: <ErrorPage></ErrorPage>,
+    children: [
+      {
+        path: "/auth/login",
+        element:<Login></Login> ,
+      },{
+        path: "/auth/register",
+        element:<Register></Register> ,
       },
     ],
   },

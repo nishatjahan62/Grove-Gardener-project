@@ -1,5 +1,5 @@
 import React from "react";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const Navbar = () => {
   // for large screen
@@ -139,7 +139,7 @@ const Navbar = () => {
 
   return (
     <div>
-      <div className="navbar bg-transparent shadow-sm lg:px-10 md:px-7 p-0 pr-5 pl-3">
+      <div className="navbar fixed bg-transparent shadow-sm lg:px-10 md:px-7 p-0 pr-5 pl-3 z-50">
         <div className="navbar-start ">
           <div className="dropdown block p-0">
             <div
@@ -178,7 +178,7 @@ const Navbar = () => {
           <ul className="menu menu-horizontal px-1">{NavLinks}</ul>
         </div>
         <div className="navbar-end">
-          <a
+        <Link to="/auth/login"><button
             href="#_"
             class="box-border relative z-30 inline-flex items-center justify-center w-auto px-8 py-3 overflow-hidden font-bold text-white transition-all duration-300 bg-green-600 rounded-md cursor-pointer group ring-offset-2 ring-1 ring-green-300 ring-offset-green-200 hover:ring-offset-green-500 ease focus:outline-none"
           >
@@ -201,7 +201,8 @@ const Navbar = () => {
               </svg>
           <span className="font-bold text-lg">Login</span>   
             </span>
-          </a>
+          </button></Link>
+          
         </div>
       </div>
     </div>
