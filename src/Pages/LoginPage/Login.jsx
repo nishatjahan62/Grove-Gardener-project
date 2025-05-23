@@ -1,14 +1,15 @@
 import React, { use, useRef, useState } from 'react';
-import { Link, useNavigate} from 'react-router';
+import { Link, useLocation, useNavigate} from 'react-router';
 import AuthContext from '../../Provider/AuthContext';
 import Swal from 'sweetalert2';
 import { getAuth, sendPasswordResetEmail } from 'firebase/auth';
 import toast from 'react-hot-toast';
 
 const Login = () => {
-  const {logIn}=use(AuthContext)
+  const {logIn,SignInWithGoogle}=use(AuthContext)
   const [error,setError]=useState()
   const navigate =useNavigate()
+  const location =useLocation()
   const emailRef=useRef()
 
   // login handle
@@ -47,13 +48,39 @@ e.preventDefault()
       .then(() => {
         toast.success("A new Password has been sent in your email.", {
         style: {
-          background: "",
+          background: "#90EE90",
           border: "2px solid green",
           borderRadius: "10px",
           color: "black",
         },
       });
       })
+      .catch((error) => {
+        const errorMessage = error.message;
+        setError(errorMessage);
+      });
+  };
+
+  // sign in with google
+   const handleGoogleSignIn = (e) => {
+    e.preventDefault();
+    SignInWithGoogle()
+      .then((result) => {
+        const user = result.user;
+        // console.log(user);
+        navigate(`${location.state ? location.state : "/"}`);
+        Swal.fire({
+          title: "Welcome Back!",
+          text: "You have successfully logged in. ",
+          icon: "success",
+          draggable: true,
+          confirmButtonText: "Continue",
+          customClass: {
+            confirmButton: "custom-button",
+          },
+        });
+      })
+
       .catch((error) => {
         const errorMessage = error.message;
         setError(errorMessage);
@@ -67,6 +94,11 @@ e.preventDefault()
             <h2 className="text-black text-xl">Welcome back</h2>
             <h3 className="text-green-700 text-2xl font-[lora]">Login your account </h3>
           </div>
+<div  onClick={handleGoogleSignIn}  className='flex justify-center mt-2'>
+          <button className="btn bg-white text-black border-green-400">
+  <svg aria-label="Google logo" width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g><path d="m0 0H512V512H0" fill="#fff"></path><path fill="#34a853" d="M153 292c30 82 118 95 171 60h62v48A192 192 0 0190 341"></path><path fill="#4285f4" d="m386 400a140 175 0 0053-179H260v74h102q-7 37-38 57"></path><path fill="#fbbc02" d="m90 341a208 200 0 010-171l63 49q-12 37 0 73"></path><path fill="#ea4335" d="m153 219c22-69 116-109 179-50l55-54c-78-75-230-72-297 55"></path></g></svg>
+  Login with Google
+</button></div>
       <form onSubmit={handleLogin} className="card-body">
         <fieldset className="fieldset">
           {/* email */}

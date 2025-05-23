@@ -199,9 +199,11 @@ const Navbar = () => {
         </div>
         <div className="navbar-end">
       {user? 
-    <div>  <div className="flex items-center gap-1"> 
+    <div className="flex items-center">  
+      <div className="hidden lg:flex items-center gap-1"><h3  className="pr-2 font-semibold text-base ">Hello</h3>
+<p className="font-semibold text-green-800 text-lg ">{user && user.displayName?.split(" ")[0]|| ""}</p>
+            </div>
             
-             </div>
              <div className="dropdown dropdown-end">
       <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
         <div className="w-10 rounded-full">
