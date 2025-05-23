@@ -1,16 +1,19 @@
 import React from "react";
+import { use } from "react";
 import { Link, NavLink } from "react-router";
+import AuthContext from "../../Provider/AuthContext";
 
 const Navbar = () => {
+  const {user}=use(AuthContext)
   // for large screen
   const NavLinks = (
     <>
       <ul className="flex items-center justify-center gap-15">
-        <div className="tooltip tooltip-bottom  " data-tip="Home">
+        <div className="tooltip tooltip-bottom" data-tip="Home">
           <NavLink
             to="/"
             className={({ isActive }) =>
-              isActive ? " border-b-3 pb-1 text-green-700 " : ""
+              isActive ? " border-b-3 pb-1 text-green-700" : ""
             }
           >
             <i class="fa-solid fa-house-chimney text-2xl hover:text-green-500 hover:shadow-2xl"></i>
@@ -65,9 +68,7 @@ const Navbar = () => {
     </>
   );
 
-  {
-    /* For Dropdown */
-  }
+ {/* For Dropdown */}
   const NavLinksDropdown = (
     <>
       <ul className="lg:flex items-center justify-center">
@@ -138,8 +139,8 @@ const Navbar = () => {
   );
 
   return (
-    <div>
-      <div className="navbar fixed bg-transparent shadow-sm lg:px-10 md:px-7 p-0 pr-5 pl-3 z-50">
+    <div className=" ">
+      <div className="navbar fixed border-b-1 border-b-green-500 bg-transparent shadow-xl lg:px-10 md:px-7 p-0 pr-5 pl-3 z-50">
         <div className="navbar-start ">
           <div className="dropdown block p-0">
             <div
@@ -178,6 +179,7 @@ const Navbar = () => {
           <ul className="menu menu-horizontal px-1">{NavLinks}</ul>
         </div>
         <div className="navbar-end">
+        {user && user.name}
         <Link to="/auth/login"><button
             href="#_"
             class="box-border relative z-30 inline-flex items-center justify-center w-auto px-8 py-3 overflow-hidden font-bold text-white transition-all duration-300 bg-green-600 rounded-md cursor-pointer group ring-offset-2 ring-1 ring-green-300 ring-offset-green-200 hover:ring-offset-green-500 ease focus:outline-none"
@@ -199,7 +201,7 @@ const Navbar = () => {
                   d="M13 10V3L4 14h7v7l9-11h-7z"
                 ></path>
               </svg>
-          <span className="font-bold text-lg">Login</span>   
+          <span className="font-bold text-lg font-[lora]">Login</span>   
             </span>
           </button></Link>
           

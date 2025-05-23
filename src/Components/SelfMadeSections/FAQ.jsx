@@ -3,7 +3,7 @@ import React from "react";
 const FAQ = () => {
   return (
 
-    <div className="lg:mt-20 md:mt-15 mt-10 lg:px-20 px-5 md:px-8">
+    <div className="lg:pt-20 md:pt-15 pt-10 lg:px-20 px-5 md:px-8">
     
       <div className="bg-green-50 px-5 py-10 rounded-3xl space-y-3 shadow-2xl">
         <div><h2 className="text-center pb-5 font-bold text-3xl font-[quickSand] text-green-700">Growing  Questions, <br /> Blooming Answers</h2></div>

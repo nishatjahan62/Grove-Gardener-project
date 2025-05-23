@@ -1,14 +1,10 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
 import { Link } from "react-router";
 
 const ErrorPage = () => {
   return (
     <div className="lg:mx-25 md:mx-15 mt-10 mx-5"> 
       {/* dynamic title */}
-      <Helmet>
-        <title>Error Page</title>
-      </Helmet>
   
       <div className="bg-gradient-to-r from-green-500 to-gray-400  text-center  rounded-2xl border-1 border-white shadow-2xl 00 mt-15 pb-8 font-[quickSand]  ">
         <div className= " relative z-10 h-full flex justify-center items-center">
