@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import AuthContext from "./AuthContext";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "firebase/auth";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, updateProfile } from "firebase/auth";
 import { createUserWithEmailAndPassword } from "firebase/auth/cordova";
 import app from "../Firebase/Firebase.init";
 
@@ -27,6 +27,11 @@ const AuthProvider = ({ children }) => {
   return signOut(auth)
   }
 
+// User update
+const updateUser =(updatedData)=>{
+    return updateProfile(auth.currentUser,updatedData)
+} 
+
   // Observer  
 useEffect(()=>{
    const unsubscribe= onAuthStateChanged(auth, (currentUser)=>{
@@ -44,7 +49,8 @@ unsubscribe()
     setUser,
     createUser,
     logOut,
-    logIn
+    logIn,
+    updateUser
   };
   return <AuthContext value={authData}> {children} </AuthContext>;
 };

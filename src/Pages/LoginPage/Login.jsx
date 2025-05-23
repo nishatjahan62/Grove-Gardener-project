@@ -1,12 +1,15 @@
-import React, { use, useState } from 'react';
+import React, { use, useRef, useState } from 'react';
 import { Link, useNavigate} from 'react-router';
 import AuthContext from '../../Provider/AuthContext';
 import Swal from 'sweetalert2';
+import { getAuth, sendPasswordResetEmail } from 'firebase/auth';
+import toast from 'react-hot-toast';
 
 const Login = () => {
   const {logIn}=use(AuthContext)
   const [error,setError]=useState()
   const navigate =useNavigate()
+  const emailRef=useRef()
 
   // login handle
   const handleLogin =(e)=>{
@@ -34,8 +37,28 @@ e.preventDefault()
         setError(errorMessage);
       });
   };
-  
 
+    // Forget Password
+  const handleForgetPassword = () => {
+    const email = emailRef.current.value;
+    // Password reset email
+    const auth = getAuth();
+    sendPasswordResetEmail(auth, email)
+      .then(() => {
+        toast.success("A new Password has been sent in your email.", {
+        style: {
+          background: "",
+          border: "2px solid green",
+          borderRadius: "10px",
+          color: "black",
+        },
+      });
+      })
+      .catch((error) => {
+        const errorMessage = error.message;
+        setError(errorMessage);
+      });
+  };
     return (
         <div className='flex justify-center items-center min-h-screen font-[lora]'>
              <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl mx-auto  border-green-500 border">
@@ -47,24 +70,26 @@ e.preventDefault()
       <form onSubmit={handleLogin} className="card-body">
         <fieldset className="fieldset">
           {/* email */}
-            <label className="label focus:border-amber-300">Email</label>
+            <label className="label focus:border-green-500">Email</label>
               <input
                 name="email"
                 type="email"
-                className="input focus:border-amber-300"
+                ref={emailRef}
+                className="input focus:border-green-500"
                 placeholder="Email"
                 required
               />
               {/* password */}
-              <label className="label focus:border-amber-300">Password</label>
+              <label className="label focus:border-green-500">Password</label>
               <input
                 name="password"
                 type="password"
-                className="input focus:border-amber-300"
+                className="input focus:border-green-500"
                 placeholder="Password"
                 required
               />
-          <div><a className="link link-hover">Forgot password?</a></div>
+          <div onClick={handleForgetPassword}><a className="link link-hover">Forgot password?</a></div>
+          {error && <p className='text-red-600'> {error}</p> }
           <button type='submit' className="w-40 mx-auto">
             <div  class="relative rounded py-2 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
     <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
