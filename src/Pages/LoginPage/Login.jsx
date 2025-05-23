@@ -1,7 +1,41 @@
-import React from 'react';
-import { Link} from 'react-router';
+import React, { use, useState } from 'react';
+import { Link, useNavigate} from 'react-router';
+import AuthContext from '../../Provider/AuthContext';
+import Swal from 'sweetalert2';
 
 const Login = () => {
+  const {logIn}=use(AuthContext)
+  const [error,setError]=useState()
+  const navigate =useNavigate()
+
+  // login handle
+  const handleLogin =(e)=>{
+e.preventDefault()
+  const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+    logIn(email, password)
+      .then((result) => {
+        const user = result.user;
+        navigate(`${location.state ? location.state : "/"}`);
+        Swal.fire({
+          title: "Welcome Back!",
+          text: "You have successfully logged in. ",
+          icon: "success",
+          draggable: true,
+          confirmButtonText: "Continue",
+          customClass: {
+            confirmButton: "custom-button",
+          },
+        });
+      })
+      .catch((error) => {
+        const errorMessage = error.message;
+        setError(errorMessage);
+      });
+  };
+  
+
     return (
         <div className='flex justify-center items-center min-h-screen font-[lora]'>
              <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl mx-auto  border-green-500 border">
@@ -10,14 +44,28 @@ const Login = () => {
             <h2 className="text-black text-xl">Welcome back</h2>
             <h3 className="text-green-700 text-2xl font-[lora]">Login your account </h3>
           </div>
-      <div className="card-body">
+      <form onSubmit={handleLogin} className="card-body">
         <fieldset className="fieldset">
-          <label className="label">Email</label>
-          <input type="email" className="input" placeholder="Email" />
-          <label className="label">Password</label>
-          <input type="password" className="input" placeholder="Password" />
+          {/* email */}
+            <label className="label focus:border-amber-300">Email</label>
+              <input
+                name="email"
+                type="email"
+                className="input focus:border-amber-300"
+                placeholder="Email"
+                required
+              />
+              {/* password */}
+              <label className="label focus:border-amber-300">Password</label>
+              <input
+                name="password"
+                type="password"
+                className="input focus:border-amber-300"
+                placeholder="Password"
+                required
+              />
           <div><a className="link link-hover">Forgot password?</a></div>
-          <button className="w-40 mx-auto">
+          <button type='submit' className="w-40 mx-auto">
             <div  class="relative rounded py-2 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white hover:ring-2 hover:ring-offset-2 hover:ring-green-400 transition-all ease-out duration-300">
     <span class="absolute right-0 w-8 h-32 -mt-12 transition-all duration-1000 transform translate-x-12 bg-white opacity-10 rotate-12 group-hover:-translate-x-40 ease"></span>
     <span class="relative text-xl font-bold">Login</span>
@@ -34,7 +82,7 @@ const Login = () => {
                     Register
                   </Link>
                 </p>
-              </div></div>
+              </div></form>
       </div>
     </div>
         </div>

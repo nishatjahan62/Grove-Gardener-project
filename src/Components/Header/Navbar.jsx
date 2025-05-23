@@ -2,9 +2,28 @@ import React from "react";
 import { use } from "react";
 import { Link, NavLink } from "react-router";
 import AuthContext from "../../Provider/AuthContext";
+import Swal from "sweetalert2";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
-  const {user}=use(AuthContext)
+  const {user,logOut}=use(AuthContext)
+  const handleLogOut =()=>{
+ logOut().then(()=>{
+      Swal.fire({
+      title: "Logged Out!",
+      text: "You have successfully logged Out. ",
+      icon: "info",
+      draggable: true,
+      confirmButtonText: "OK",
+      customClass: {
+        confirmButton: "custom-button",
+      },
+    });
+    })
+    .catch((error)=>{
+      toast.error(error)
+    })
+  }
   // for large screen
   const NavLinks = (
     <>
@@ -179,9 +198,56 @@ const Navbar = () => {
           <ul className="menu menu-horizontal px-1">{NavLinks}</ul>
         </div>
         <div className="navbar-end">
-        {user && user.name}
-        <Link to="/auth/login"><button
-            href="#_"
+      {user? 
+    <div>  <div className="flex items-center gap-1"> 
+            
+             </div>
+             <div className="dropdown dropdown-end">
+      <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
+        <div className="w-10 rounded-full">
+          <img 
+              alt="user's photo"
+              src={`${user?user.photoURL:"/userIcon"}`}
+              title={user && user.displayName}
+              onError={(e)=>{
+                e.currentTarget.onerror=null
+                e.currentTarget.src="/userIcon.png"
+              }}
+          />
+         
+        </div>
+      </div>
+      <ul
+        tabIndex={0}
+        className="menu menu-sm dropdown-content bg-base-100 rounded-lg z-1 mt-3 w-36 p-3 shadow">
+        <li>
+        <button onClick={handleLogOut}
+            class="box-border w-auto relative z-30 inline-flex items-center justify-center  py-3 overflow-hidden font-bold text-white transition-all duration-300 bg-green-600 rounded-md cursor-pointer group ring-offset-2 ring-1 ring-green-300 ring-offset-green-200 hover:ring-offset-green-500 ease focus:outline-none"
+          >
+            <span class="absolute bottom-0 right-0 w-8 h-20 -mb-8 -mr-5 transition-all duration-300 ease-out transform rotate-45 translate-x-1 bg-white opacity-10 group-hover:translate-x-0"></span>
+            <span class="absolute top-0 left-0 w-20 h-8 -mt-1 -ml-12 transition-all duration-300 ease-out transform -rotate-45 -translate-x-1 bg-white opacity-10 group-hover:translate-x-0"></span>
+            <span class="relative z-20 flex items-center text-sm">
+              <svg
+                class="relative w-5 h-5 mr-2 text-white"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M13 10V3L4 14h7v7l9-11h-7z"
+                ></path>
+              </svg>
+          <span className="font-bold text-lg font-[lora]">Logout</span>   
+            </span>
+          </button></li>
+      </ul>
+    </div>
+          </div>: <Link to="/auth/login">
+        <button 
             class="box-border relative z-30 inline-flex items-center justify-center w-auto px-8 py-3 overflow-hidden font-bold text-white transition-all duration-300 bg-green-600 rounded-md cursor-pointer group ring-offset-2 ring-1 ring-green-300 ring-offset-green-200 hover:ring-offset-green-500 ease focus:outline-none"
           >
             <span class="absolute bottom-0 right-0 w-8 h-20 -mb-8 -mr-5 transition-all duration-300 ease-out transform rotate-45 translate-x-1 bg-white opacity-10 group-hover:translate-x-0"></span>
@@ -203,7 +269,8 @@ const Navbar = () => {
               </svg>
           <span className="font-bold text-lg font-[lora]">Login</span>   
             </span>
-          </button></Link>
+          </button></Link>}
+       
           
         </div>
       </div>
