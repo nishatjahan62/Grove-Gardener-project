@@ -22,7 +22,7 @@ const Story = ({ storyData }) => {
           <span className="absolute top-0 right-0 w-5 h-5 rotate-45 translate-x-1/2 -translate-y-1/2 bg-white"></span>
         </span>
         <span className="absolute bottom-0 left-0 w-full h-full transition-all duration-500 ease-in-out delay-200 -translate-x-full translate-y-full bg-green-600 rounded-2xl group-hover:mb-12 group-hover:translate-x-0"></span>
-        <span className="relative w-full text-left text-black font-bold transition-colors duration-200 ease-in-out group-hover:text-white">
+        <span className="relative w-full text-left text-black font-bold transition-colors duration-200 ease-in-out group-hover:text-white font-[quickSand] tracking-wider">
           {lavel}
         </span>
       </div>
@@ -69,8 +69,8 @@ const Story = ({ storyData }) => {
                   <img src={image} alt="Shoes" className="rounded-lg" />
                 </figure>
                 <div className="card-body items-center text-center">
-                  <h2 className="card-title text-green-600">{name}</h2>
-                  <p className="font-black">
+                  <h2 className="card-title text-green-600 font-[quickSand]">{name}</h2>
+                  <p className="font-black pb-2">
                     {" "}
                     Specialized in <span>{speciality}</span>
                   </p>

@@ -70,5 +70,58 @@
     "title": "Balcony to Business",
     "speciality": "Green Entrepreneurship",
     "story": "What started as a personal garden bloomed into a small business. I now sell seedlings, compost, and offer online plant care consultations. It's a dream come true!"
+  },
+
+  {
+    "id": 10,
+    "eventId": "ev01",
+    "title": "Spring Gardening Festival",
+    "subtitle": "Workshops, plant swaps, and eco-friendly giveaways await!",
+    "image": "https://i.ibb.co/qMnJvdfJ/image.png",
+    "buttonText": "Discover More",
+    "link": "/events/spring-gardening-festival",
+    "section": "slider"
+  },
+  {
+    "id": 11,
+    "eventId": "ev02",
+    "title": "Urban Gardening Bootcamp",
+    "subtitle": "Learn how to grow your own food in small spaces.",
+    "image": "https://i.ibb.co/XZTFhJQb/8.png",
+    "buttonText": "Sign Up",
+    "link": "/events/urban-gardening-bootcamp",
+    "section": "slider"
+  },
+  {
+    "id": 12,
+    "eventId": "ev03",
+    "title": "Herbal Planting festival",
+    "subtitle": "Unlock the secrets of medicinal and culinary herbs.",
+    "image": "https://i.ibb.co/KcDw0bHZ/image.png",
+    "buttonText": "Join Now",
+    "link": "/events/herbal-planting-workshop",
+    "section": "slider"
+  },
+  {
+    "id": 13,
+    "eventId": "ev04",
+    "title": "Autumn Harvest Fair",
+    "subtitle": "Celebrate the season with farm-to-table food and live music.",
+    "image": "https://i.ibb.co/LXQsXrNj/1.png",
+    "buttonText": "Explore",
+    "link": "/events/autumn-harvest-fair",
+    "section": "slider"
+  },
+  {
+    "id": 14,
+    "eventId": "ev05",
+    "title": "Eco Garden Design Expo",
+    "subtitle": "Meet sustainable designers and tour green landscapes.",
+    "image": "https://i.ibb.co/RTQBGd9K/2.png",
+    "buttonText": "Get Inspired",
+    "link": "/events/eco-garden-design-expo",
+    "section": "slider"
   }
+
+
 ]

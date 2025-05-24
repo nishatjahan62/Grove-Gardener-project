@@ -10,6 +10,7 @@ import MyTips from "../Pages/MyTips/MyTips";
 import AuthLayout from "../LayOuts/AuthLayout";
 import Login from "../Pages/LoginPage/Login";
 import Register from "../Pages/RegisterPage/Register";
+import Loading from "../Pages/Loading/Loading";
 
 export const Router = createBrowserRouter([
   {
@@ -21,8 +22,9 @@ export const Router = createBrowserRouter([
         index: true,
         path: "/",
         element: <Home></Home>,
-        hydrateFallbackElement: <p>loading</p>,
+        hydrateFallbackElement:<Loading></Loading>,
         loader: () => fetch("../StoryData.json"),
+      
       },
       {
         path: "/exploreGardeners",

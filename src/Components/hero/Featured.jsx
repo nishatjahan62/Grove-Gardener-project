@@ -1,0 +1,48 @@
+import React, { useEffect, useState } from "react";
+
+const Featured = () => {
+  const [gardeners, setGardeners] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/active-gardeners")
+      .then((res) => res.json())
+      .then((data) => setGardeners(data))
+      .catch((error) => console.error("error gardeners:", error));
+  }, []);
+  return (
+    <div>
+      <div className="lg:mx-20 mt-20"> 
+        {" "}
+        <h2 className="font-bold text-center text-4xl pb-8 font-[quickSand] text-green-600">Featured gardener</h2>
+        <div className="">
+        <div className="grid  mx-auto lg:grid-cols-3 grid-cols-1  md:grid-cols-2 space-y-7">
+            {gardeners.map((gardeners, index)=>(
+                <div key={index}>
+                   <div className="card bg-green-200 w-96 shadow-sm h-85">
+  <figure>
+    <img
+      src={gardeners.image}
+      alt="Shoes" />
+  </figure>
+  <div className="card-body">
+    <h2 className="card-title font-[quickSand] text-black">
+    {gardeners.name}
+      <div className="badge bg-green-400 text-black border-none">{gardeners.status}</div>
+    </h2>
+      <div className="card-actions justify-end pt-4">
+      <button className="flex justify-center mx-auto"><a href="#_" class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white">
+    <span class="relative font-bold font-[quickSand] tracking-wider ">{gardeners.experience}+ experience</span>
+</a></button>
+    </div>
+    </div>
+  </div>
+</div>
+            ))}
+        </div>
+      </div>
+      </div>
+    </div>
+  );
+};
+
+export default Featured;
