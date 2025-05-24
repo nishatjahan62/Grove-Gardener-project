@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { use } from "react";
 import { Link, NavLink } from "react-router";
 import AuthContext from "../../Provider/AuthContext";
@@ -24,6 +24,24 @@ const Navbar = () => {
       toast.error(error)
     })
   }
+
+  // Theme controller
+const [theme,setTheme]=useState(localStorage.getItem("theme") || "light")
+useEffect(()=>{
+  localStorage.setItem("theme", theme)
+  const localTheme = localStorage.getItem("theme")
+  document.querySelector('html').setAttribute("data-theme", localTheme)
+},[theme])
+
+const handleTheme= (e)=>{
+  if(e.target.checked){
+    setTheme ("dark")
+  }
+  else{
+    setTheme("light")
+  }
+}
+
   // for large screen
   const NavLinks = (
     <>
@@ -165,7 +183,7 @@ const Navbar = () => {
             <div
               tabIndex={0}
               role="button"
-              className="btn p-0 btn-ghost lg:hidden "
+              className="btn p-0 btn-ghost lg:hidden"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -197,10 +215,21 @@ const Navbar = () => {
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1">{NavLinks}</ul>
         </div>
+        
         <div className="navbar-end">
+          <div className="mr-2"><label className="toggle text-base-content">
+  <input  onChange={handleTheme}
+  type="checkbox" 
+  value="synthwave" className="theme-controller" />
+
+  <svg aria-label="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></g></svg>
+
+  <svg aria-label="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2" fill="none" stroke="currentColor"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></g></svg>
+
+</label></div>
       {user? 
-    <div className="flex items-center">  
-      <div className="hidden lg:flex items-center gap-1"><h3  className="pr-2 font-semibold text-base ">Hello</h3>
+    <div className="flex items-center gap-2">  
+      <div className="hidden lg:flex items-center"><h3  className="pr-2 font-semibold text-base ">Hello</h3>
 <p className="font-semibold text-green-800 text-lg ">{user && user.displayName?.split(" ")[0]|| ""}</p>
             </div>
             

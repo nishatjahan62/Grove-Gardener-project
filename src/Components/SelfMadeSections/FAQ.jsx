@@ -10,17 +10,18 @@ const FAQ = () => {
         {/* Question-01 */}
         <div
           tabIndex={0}
-          className="bg-base-100 border-base-300 collapse collapse-arrow border rounded-2xl"
+          className="bg-base-100 collapse collapse-arrow border border-green-400 rounded-2xl"
         >
           <input type="checkbox" className="peer" />
-          <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black-content">
+          <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black
+          dark:peer-checked:text-black">
             <div className="flex items-center gap-2">
               <img className="w-5 pt-1" src="/question.png" alt="" />{" "}
-              <p className="font-semibold">How do I create an account?</p>
+              <p className="font-semibold text-black dark:text-black">How do I create an account?</p>
             </div>
           </div>
 
-          <div className="collapse-content bg-primary text-primary-content shadow-2xl peer-checked:bg-gray-50 peer-checked:text-black ">
+          <div className="collapse-content bg-primary text-black shadow-2xl peer-checked:bg-gray-50 peer-checked:text-black ">
             <div className="pt-3">
               <i class="fa-solid fa-calendar-check pr-2"></i>
               Click the "Login" button in the top right corner and follow the
@@ -34,15 +35,15 @@ const FAQ = () => {
           className="bg-base-100 border-base-300 collapse collapse-arrow border rounded-2xl"
         >
           <input type="checkbox" className="peer" />
-          <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black-content">
+          <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black">
             <div className="flex items-center gap-2">
               <img className="w-5 pt-1" src="/question.png" alt="" />{" "}
-              <p className="font-semibold">
+              <p className="font-semibold text-black dark:text-black">
                 How can I join or host a gardening event in my area?
               </p>
             </div>
           </div>
-          <div className="collapse-content bg-primary text-primary-content peer-checked:bg-gray-50 peer-checked:text-black ">
+          <div className="collapse-content bg-primary text-black shadow-2xl peer-checked:bg-gray-50 peer-checked:text-black ">
             <div className="pt-3">
               <i class="fa-solid fa-calendar-check pr-2"></i>
               You can explore upcoming events under the "Community Events"
@@ -61,7 +62,7 @@ const FAQ = () => {
           <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black-content">
             <div className="flex items-center gap-2">
               <img className="w-5 pt-1" src="/question.png" alt="" />{" "}
-              <p className="font-semibold">
+              <p className="font-semibold text-black dark:text-black">
                 {" "}
                 Can I get answers to specific plant care questions?
               </p>
@@ -85,7 +86,7 @@ const FAQ = () => {
           <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black ">
             <div className="flex items-center gap-2">
               <img className="w-5 pt-1" src="/question.png" alt="" />{" "}
-              <p className="font-semibold">
+              <p className="font-semibold text-black dark:text-black">
                 {" "}
                 How do I find gardeners or groups near me?
               </p>
@@ -108,7 +109,7 @@ const FAQ = () => {
           <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black ">
             <div className="flex items-center gap-2">
               <img className="w-5" src="/question.png" alt="" />{" "}
-              <p className="font-semibold">
+              <p className="font-semibold text-black dark:text-black">
                 {" "}
                 Where can I learn about composting, soil health, or organic
                 gardening?
