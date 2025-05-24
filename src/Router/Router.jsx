@@ -11,6 +11,8 @@ import AuthLayout from "../LayOuts/AuthLayout";
 import Login from "../Pages/LoginPage/Login";
 import Register from "../Pages/RegisterPage/Register";
 import Loading from "../Pages/Loading/Loading";
+import TipDetails from "../Pages/tipDetails/TipDetails";
+import PrivateRoutes from "../Provider/PrivateRoutes";
 
 export const Router = createBrowserRouter([
   {
@@ -36,12 +38,17 @@ export const Router = createBrowserRouter([
       },
       {
         path: "/share-a-tip",
-        element: <ShareATip></ShareATip>,
+        element: <PrivateRoutes><ShareATip></ShareATip></PrivateRoutes>,
       },
       {
         path: "/my-tips",
-        element: <MyTips></MyTips>,
+        element: <PrivateRoutes><MyTips></MyTips></PrivateRoutes>,
       },
+       {
+        path: "/tip-details/:id",
+        element: <PrivateRoutes><TipDetails></TipDetails></PrivateRoutes>,
+      },
+
     ],
   },
     {
