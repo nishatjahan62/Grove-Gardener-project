@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 
 const BrowseTips = () => {
-  const [tips, setTips] = useState([]);
-  const navigate=useNavigate()
+  const [tips, setTips] = useState([])
 
   useEffect(() => {
     fetch("http://localhost:3000/tips")
@@ -43,7 +42,8 @@ const BrowseTips = () => {
                   <td className="font-semibold ">{tip.title}</td>
                   <td className="text-">{tip.category}</td>
                   <td>
-                   <button onClick={()=>navigate(`/tips-details/${tip.id}`)} className=" p-1 rounded-2xl bg-green-600 text-white ">see more</button> 
+                    <Link to={`/tips/${tip.id}`}>
+                   <button className=" p-1 rounded-2xl bg-green-600 text-white ">see more</button> </Link>
                   </td>
                 </tr>
               ))}

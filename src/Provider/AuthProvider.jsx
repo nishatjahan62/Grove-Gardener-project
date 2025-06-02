@@ -7,7 +7,7 @@ import app from "../Firebase/Firebase.init";
 const auth = getAuth(app);
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [Loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   // user signUp
   const createUser = (email, password) => {
@@ -58,7 +58,7 @@ const SignInWithGoogle=()=>{
     createUser,
     logOut,
     logIn,
-    Loading,
+    loading,
     setLoading,
     updateUser,
     SignInWithGoogle

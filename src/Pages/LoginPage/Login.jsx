@@ -87,7 +87,8 @@ e.preventDefault()
       });
   };
     return (
-        <div className='flex justify-center items-center min-h-screen font-[lora]'>
+  
+        <div className='flex justify-center items-center min-h-screen font-[lora] lg:pt-20'>
              <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl mx-auto  border-green-500 border">
                 <div className=''>
                  <div className="text-center font-semibold text-lg font-[poppins] pt-5 ">

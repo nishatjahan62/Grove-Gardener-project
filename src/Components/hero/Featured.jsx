@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 const Featured = () => {
   const [gardeners, setGardeners] = useState([]);
@@ -10,6 +11,7 @@ const Featured = () => {
       .catch((error) => console.error("error gardeners:", error));
   }, []);
   return (
+  
     <div>
       <div className="lg:mx-20 mx-5 mt-20 "> 
         {" "}
@@ -18,6 +20,7 @@ const Featured = () => {
         <div className="grid  mx-auto lg:grid-cols-3 grid-cols-1  md:grid-cols-2 space-y-7 lg:space-x-3">
             {gardeners.map((gardeners, index)=>(
                 <div key={index}>
+                    <Link to={`/gardener/${gardeners.id}`}> 
                    <div className="card bg-green-200 shadow-sm lg:w-96">
   <figure>
     <img
@@ -32,18 +35,20 @@ const Featured = () => {
     </h2>
     <div className="text-base "><p>located in - <span className="font-semibold">{gardeners.location}</span> </p></div>
       <div className="card-actions justify-end pt-4">
-      <button className="flex justify-center "><a href="#_" class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white">
+      <button className="flex justify-center "><div  class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white">
     <span class="relative font-bold font-[quickSand] tracking-wider ">{gardeners.experience}+ experience</span>
-</a></button>
+</div></button>
     </div>
     </div>
   </div>
+      </Link>
 </div>
             ))}
         </div>
       </div>
       </div>
     </div>
+
   );
 };
 

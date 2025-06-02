@@ -13,6 +13,7 @@ import Register from "../Pages/RegisterPage/Register";
 import Loading from "../Pages/Loading/Loading";
 import TipDetails from "../Pages/tipDetails/TipDetails";
 import PrivateRoutes from "../Provider/PrivateRoutes";
+import GardenersDetails from "../Pages/GardenersDetails/GardenersDetails";
 
 export const Router = createBrowserRouter([
   {
@@ -24,44 +25,64 @@ export const Router = createBrowserRouter([
         index: true,
         path: "/",
         element: <Home></Home>,
-        hydrateFallbackElement:<Loading></Loading>,
+        hydrateFallbackElement: <Loading></Loading>,
         loader: () => fetch("../StoryData.json"),
-      
       },
       {
         path: "/exploreGardeners",
         element: <ExploreGardeners></ExploreGardeners>,
       },
       {
+        path: "/gardener/:id",
+        element: (
+          <PrivateRoutes>
+            <GardenersDetails></GardenersDetails>
+          </PrivateRoutes>
+        ),
+      },
+
+      {
         path: "/browse-tips",
         element: <BrowseTips></BrowseTips>,
       },
       {
         path: "/share-a-tip",
-        element: <PrivateRoutes><ShareATip></ShareATip></PrivateRoutes>,
+        element: (
+          <PrivateRoutes>
+            <ShareATip></ShareATip>
+          </PrivateRoutes>
+        ),
       },
       {
         path: "/my-tips",
-        element: <PrivateRoutes><MyTips></MyTips></PrivateRoutes>,
+        element: (
+          <PrivateRoutes>
+            <MyTips></MyTips>
+          </PrivateRoutes>
+        ),
       },
-       {
-        path: "/tip-details/:id",
-        element: <PrivateRoutes><TipDetails></TipDetails></PrivateRoutes>,
+      {
+        path: "/tips/:id",
+        element: (
+          <PrivateRoutes>
+            <TipDetails></TipDetails>
+          </PrivateRoutes>
+        ),
       },
-
     ],
   },
-    {
+  {
     path: "/auth",
     element: <AuthLayout></AuthLayout>,
     errorElement: <ErrorPage></ErrorPage>,
     children: [
       {
-        path: "/auth/login",
-        element:<Login></Login> ,
-      },{
+        path: "/auth/Login",
+        element: <Login></Login>,
+      },
+      {
         path: "/auth/register",
-        element:<Register></Register> ,
+        element: <Register></Register>,
       },
     ],
   },

@@ -4,42 +4,37 @@ import Loading from "../Loading/Loading";
 
 const TipDetails = () => {
   const { id } = useParams();
-  console.log(id)
-  const [tip, setTip] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [tip, setTip] = useState([]);
 
   useEffect(() => {
     fetch(`http://localhost:3000/tips/${id}`)
-      .then((res) => {
-        if (!res.ok) throw new Error("tip not found");
-        return res.json();
-      })
-      .then((data) => {
-        setTip(data);
-        setLoading(false);
-      })
-      .catch((error) => {
-        setError(error.message);
-        setLoading(false);
-      });
+      .then((res) => res.json())
+      .then((data) => setTip(data))
+      .catch((error) => console.error("error tips:", error));
   }, [id]);
-  if (loading) {
+  if (!tip) {
     return <Loading></Loading>;
   }
-  if (error) {
-    return <p> error { error }</p> ;
-  }
-  if (!tip) {
-    return <p> tip not found</p>;
-  }
-
   return (
-    <div>
-      <div>{tip.image}</div>
-      <p>{tip.title}</p>
+    <div className="pt-15 lg:pt-20">
+      <div className="card bg-base-100shadow-sm">
+  <figure className="px-10 pt-10">
+    <img
+      src={tip.image}
+      alt="Shoes"
+      className="rounded-xl" />
+  </figure>
+  <div className="card-body items-center text-center">
+    <h2 className="card-title">{tip.name}</h2>
+    <p>A card component has a figure, a body part, and inside body there are title and actions parts</p>
+    <div className="card-actions">
+      <button className="btn btn-primary">Buy Now</button>
+    </div>
+  </div>
+</div>
     </div>
   );
 };
 
 export default TipDetails;
+``;

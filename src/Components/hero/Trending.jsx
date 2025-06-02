@@ -1,55 +1,70 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 const Trending = () => {
-     const [tips, setTips] = useState([]);
-    
-      useEffect(() => {
-        fetch("http://localhost:3000/tips")
-          .then((res) => res.json())
-          .then((data) => setTips(data))
-          .catch((error) => console.error("error tips:", error));
-      }, []);
-    return (
-        <div>
-            <div>
-      <div className="lg:mx-20 mx-5 mt-20"> 
-        {" "}
-        <h2 className="font-bold text-center text-4xl pb-8 font-[quickSand] text-green-600">Trending Tips </h2>
-        <div className="">
-        <div className="grid  mx-auto lg:grid-cols-3 grid-cols-1  md:grid-cols-2 space-y-7 lg:space-x-4">
-            {tips.map((tip, index)=>(
+  const [tips, setTips] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/tips")
+      .then((res) => res.json())
+      .then((data) => setTips(data))
+      .catch((error) => console.error("error tips:", error));
+  }, []);
+  return (
+    <div>
+      <div>
+        <div className="lg:mx-20 mx-5 mt-20">
+          {" "}
+          <h2 className="font-bold text-center text-4xl pb-8 font-[quickSand] text-green-600">
+            Trending Tips{" "}
+          </h2>
+          <div className="">
+            <div className="grid  mx-auto lg:grid-cols-3 grid-cols-1  md:grid-cols-2 space-y-7 lg:space-x-4">
+              {tips.map((tip, index) => (
                 <div key={index}>
-                   <div className="card bg-green-200  shadow-sm lg:w-96 lg:h-[480px] ">
-  <figure>
-    <img
-    className='w-full h-70 lg:h-60  '
-      src={tip.image}
-      alt="Shoes" />
-  </figure>
-  <div className="card-body">
-    <div className='flex '>
- <h2 className="card-title font-[quickSand] text-black ">
-    {tip.title}</h2>
-      <div className="badge bg-green-400 text-black border-none">{tip.difficulty}</div>
-    </div>
-   
-    
-    <div className=' text-center'><p className='text-base'>{tip.description}</p></div>
-      <div className="card-actions justify-end pt-2">
-      <button className="flex justify-center mx-auto"><a href="#_" class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white">
-    <span class="relative font-bold font-[quickSand] tracking-wider ">{tip.category}</span>
-</a></button>
-    </div>
-    </div>
-  </div>
-</div>
-            ))}
+                  <div className="card bg-green-200  shadow-sm lg:w-96 lg:h-[480px] ">
+                    <figure>
+                      <img
+                        className="w-full h-70 lg:h-55  "
+                        src={tip.image}
+                        alt="Shoes"
+                      />
+                    </figure>
+                    <div className="card-body flex flex-col justify-between">
+                      
+                      <div >
+                      <div className=" text-center items-center pb-3">
+                        <h2 className="font-[quickSand] text-black font-bold text-xl overflow-ellipsis whitespace-nowrap pb-2 text-center ">
+                          {tip.title}
+                        </h2>
+                        <div className="badge bg-green-400 text-black border-none font-bold font-[quickSand]">
+                          {tip.difficulty}
+                        </div>
+                      </div>
+
+                        <p className="text-base text-center">{tip.description}</p>
+                      </div>
+                      <div className="mt-4">
+                        <button className="flex justify-center mx-auto">
+                          <a
+                            href="#_"
+                            class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white"
+                          >
+                            <span class="relative font-bold font-[quickSand] tracking-wider ">
+                              {tip.category}
+                            </span>
+                          </a>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
-      </div>
     </div>
-        </div>
-    );
+  );
 };
 
 export default Trending;
