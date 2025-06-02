@@ -39,11 +39,11 @@ const BrowseTips = () => {
                     </div>
                   </td>
 
-                  <td className="font-semibold ">{tip.title}</td>
-                  <td className="text-">{tip.category}</td>
+                  <td className="font-semibold lg:text-base ">{tip.title}</td>
+                  <td className="lg:text-lg">{tip.category}</td>
                   <td>
                     <Link to={`/tips/${tip.id}`}>
-                   <button className=" p-1 rounded-2xl bg-green-600 text-white ">see more</button> </Link>
+                   <button className=" p-1 rounded-xl bg-green-400 text-base text-black font-[quickSand] font-bold lg:py-1.5 lg:px-4 hover:bg-green-600 hover:text-white ">see more</button> </Link>
                   </td>
                 </tr>
               ))}

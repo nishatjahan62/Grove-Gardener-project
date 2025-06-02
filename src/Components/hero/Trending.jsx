@@ -30,18 +30,19 @@ const Trending = () => {
                       />
                     </figure>
                     <div className="card-body flex flex-col justify-between">
-                      
-                      <div >
-                      <div className=" text-center items-center pb-3">
-                        <h2 className="font-[quickSand] text-black font-bold text-xl overflow-ellipsis whitespace-nowrap pb-2 text-center ">
-                          {tip.title}
-                        </h2>
-                        <div className="badge bg-green-400 text-black border-none font-bold font-[quickSand]">
-                          {tip.difficulty}
+                      <div>
+                        <div className=" text-center items-center pb-3">
+                          <h2 className="font-[quickSand] text-black font-bold text-xl overflow-ellipsis whitespace-nowrap pb-2 text-center ">
+                            {tip.title}
+                          </h2>
+                          <div className="badge bg-green-400 text-black border-none font-bold font-[quickSand]">
+                            {tip.difficulty}
+                          </div>
                         </div>
-                      </div>
 
-                        <p className="text-base text-center">{tip.description}</p>
+                        <p className="text-base text-center">
+                          {tip.description}
+                        </p>
                       </div>
                       <div className="mt-4">
                         <button className="flex justify-center mx-auto">
