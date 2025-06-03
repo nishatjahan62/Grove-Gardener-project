@@ -18,9 +18,9 @@ const ExploreGardeners = () => {
       <div className="grid grid-cols-1 lg:grid-cols-3 space-y-10 space-x-3 ">
       
         {gardeners.map((gar, index) => (
-          <div key={index} className="card bg-base-100 shadow-sm h-100">
+          <div key={index} className="card bg-base-100 shadow-sm ">
                
-            <figure>
+            <figure className="h-100 lg:h-50">
               <img src={gar.image} alt="Shoes" />
             </figure>
             <div className="card-body">

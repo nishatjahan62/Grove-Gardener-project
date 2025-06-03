@@ -1,15 +1,12 @@
-
-
 .quickSand {
   font-family: "Quicksand", sans-serif;
- 
 }
 
-.lora{
+.lora {
   font-family: "Lora", serif;
 }
-.custom-btn{
-   background-color: green;
+.custom-btn {
+  background-color: green;
   padding-left: 24px;
   padding-right: 24px;
   padding-top: 8px;

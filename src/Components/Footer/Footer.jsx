@@ -103,7 +103,7 @@ const Footer = () => {
               <h6 className="font-semibold text-xl font-[quicksand]">
                 Follow Us
               </h6>
-              <div className="border-b-2 border-green-500 w-15 "></div>
+              <div className="border-b-2 border-green-500 w-25 "></div>
             </li>
             <li>
               <a href="http://www.facebook.com " target="_blank">

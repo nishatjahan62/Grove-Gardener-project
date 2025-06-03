@@ -32,7 +32,7 @@ const Story = ({ storyData }) => {
   return (
     <div className="lg:mt-20 text-center border bg-green-300 border-green-400 px-5 mx-5 mt-10 lg:mx-20 py-10 rounded-2xl">
       <div className="pb-5 space-y-2">
-        <h2 className="text-3xl text-center text-green-800 font-bold font-[lora]">
+        <h2 className="text-3xl text-center text-green-800 font-bold font-[quickSand]">
           Growing Together
         </h2>
         <h3 className="text-black font-semibold">

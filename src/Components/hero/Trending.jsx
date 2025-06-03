@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Link } from "react-router";
 
 const Trending = () => {
   const [tips, setTips] = useState([]);
@@ -18,9 +19,11 @@ const Trending = () => {
             Trending Tips{" "}
           </h2>
           <div className="">
+          
             <div className="grid  mx-auto lg:grid-cols-3 grid-cols-1  md:grid-cols-2 space-y-7 lg:space-x-4">
               {tips.map((tip, index) => (
                 <div key={index}>
+                    <Link to={`/tips/${tip.id}`}>
                   <div className="card bg-green-200  shadow-sm lg:w-96 lg:h-[480px] ">
                     <figure>
                       <img
@@ -40,7 +43,7 @@ const Trending = () => {
                           </div>
                         </div>
 
-                        <p className="text-base text-center">
+                        <p className="text-base text-center text-black">
                           {tip.description}
                         </p>
                       </div>
@@ -48,9 +51,9 @@ const Trending = () => {
                         <button className="flex justify-center mx-auto">
                           <a
                             href="#_"
-                            class="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white"
+                            className="relative rounded px-5 py-2.5 overflow-hidden group bg-green-500  hover:bg-gradient-to-r hover:from-green-500 hover:to-green-400 text-white"
                           >
-                            <span class="relative font-bold font-[quickSand] tracking-wider ">
+                            <span className="relative font-bold font-[quickSand] tracking-wider ">
                               {tip.category}
                             </span>
                           </a>
@@ -58,6 +61,7 @@ const Trending = () => {
                       </div>
                     </div>
                   </div>
+                </Link>
                 </div>
               ))}
             </div>
