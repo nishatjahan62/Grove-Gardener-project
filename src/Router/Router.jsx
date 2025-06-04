@@ -14,6 +14,7 @@ import Loading from "../Pages/Loading/Loading";
 import TipDetails from "../Pages/tipDetails/TipDetails";
 import PrivateRoutes from "../Provider/PrivateRoutes";
 import GardenersDetails from "../Pages/GardenersDetails/GardenersDetails";
+import UpdateTip from "../Pages/updateTip/UpdateTip";
 
 export const Router = createBrowserRouter([
   {
@@ -66,6 +67,13 @@ export const Router = createBrowserRouter([
         element: (
           <PrivateRoutes>
             <TipDetails></TipDetails>
+          </PrivateRoutes>
+        ),
+      },   {
+        path: "/update-tip/:id",
+        element: (
+          <PrivateRoutes>
+            <UpdateTip></UpdateTip>
           </PrivateRoutes>
         ),
       },

@@ -4,13 +4,13 @@ import Loading from "../Loading/Loading";
 
 const TipDetails = () => {
   const { id } = useParams();
-  const [tip, setTip] = useState([]);
+ 
+  const [tip, setTip] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/tips/${id}`)
+    fetch(`http://localhost:3000/tip/${id}`)
       .then((res) => res.json())
       .then((data) => setTip(data))
-      .catch((error) => console.error("error tips:", error));
   }, [id]);
   if (!tip) {
     return <Loading></Loading>;

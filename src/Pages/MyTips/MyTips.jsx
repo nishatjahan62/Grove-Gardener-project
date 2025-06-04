@@ -1,6 +1,7 @@
 import React, { use, useEffect, useState } from "react";
 import AuthContext from "../../Provider/AuthContext";
 import TipRows from "./TipRows";
+import Swal from "sweetalert2";
 import toast from "react-hot-toast";
 
 const MyTips = () => {
@@ -24,14 +25,12 @@ const MyTips = () => {
       })
         .then((res) => res.json())
         .then((data) => {
-             console.log("Delete response:", data); 
-          if (data.success || data.deletedCount >0) {
-            const filteredArray = myTips.filter((tip) => tip._id !== id)
-            setMyTips(filteredArray)
-             toast.success("Tip Deleted Successfully")
-
+          console.log("Delete response:", data);
+          if (data.deletedCount > 0) {
+            const filteredArray = myTips.filter((tip) => tip._id !== id);
+            setMyTips(filteredArray);
+           toast.success("Tip deleted successfully ")
           }
-          
         });
     }
   };
@@ -52,7 +51,8 @@ const MyTips = () => {
           </thead>
           <tbody>
             {myTips?.map((tip, index) => (
-              <TipRows key={tip._id}
+              <TipRows
+                key={tip._id}
                 handleDelete={handleDelete}
                 tip={tip}
                 index={index}
