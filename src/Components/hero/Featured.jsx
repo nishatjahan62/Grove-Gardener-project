@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Fade } from "react-awesome-reveal";
 import { Link } from "react-router";
 
 const Featured = () => {
@@ -20,6 +21,7 @@ const Featured = () => {
         <div className="">
           <div className="grid  mx-auto lg:grid-cols-3 grid-cols-1  md:grid-cols-2 space-y-7 lg:space-x-3">
             {gardeners.map((gardeners, index) => (
+                   <Fade key={gardeners.id} cascade damping={0.1} triggerOnce>
               <div key={index}>
                 <Link to={`/gardener/${gardeners.id}`}>
                   <div className="card bg-green-200 shadow-sm lg:w-96">
@@ -58,6 +60,7 @@ const Featured = () => {
                   </div>
                 </Link>
               </div>
+              </Fade>
             ))}
           </div>
         </div>
