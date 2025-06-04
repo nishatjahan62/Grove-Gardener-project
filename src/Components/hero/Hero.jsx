@@ -11,7 +11,7 @@ const Hero = () => {
     return (
         <div className='lg:pt-25 pt-20 md:pt-20'>
                <div className="flex justify-center pb-5">
-        <label className="input text-black border-green-500 border-1 px-5 py-1 pr-25 lg:pr-55 rounded-xl  bg-white ">
+        <label className="input text-black border-green-500 border-1 rounded-xl  bg-white ">
   <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <g
       strokeLinejoin="round"
@@ -24,7 +24,7 @@ const Hero = () => {
       <path d="m21 21-4.3-4.3"></path>
     </g>
   </svg>
-  <input className=""
+  <input
               type="text"
               placeholder="Search gardener"/>
 </label>

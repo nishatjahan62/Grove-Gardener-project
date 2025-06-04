@@ -5,9 +5,11 @@ import App from "./App.jsx";
 import { RouterProvider } from "react-router";
 import { Router } from "./Router/Router.jsx";
 import AuthProvider from "./Provider/AuthProvider.jsx";
+import { Toaster } from "react-hot-toast";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <Toaster></Toaster>
     <AuthProvider>
       <RouterProvider router={Router}></RouterProvider>
     </AuthProvider>

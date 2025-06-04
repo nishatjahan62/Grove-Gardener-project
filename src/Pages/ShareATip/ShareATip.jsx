@@ -9,7 +9,7 @@ const ShareATip = () => {
 
     const form = e.target;
     const shareTip = {
-      title: form.title.value,
+      topic: form.topic.value,
       plantType: form.plantType.value,
       difficulty: form.difficulty.value,
       description: form.description.value,
@@ -51,9 +51,9 @@ const ShareATip = () => {
             action=""
           >
             <input
-              name="title"
+              name="topic"
               type="text"
-              placeholder="Title"
+              placeholder="Topic"
               className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg"
               required
             />
