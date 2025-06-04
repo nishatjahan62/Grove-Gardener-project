@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import { Link } from "react-router";
+import { Typewriter } from "react-simple-typewriter";
 
 const Trending = () => {
   const [tips, setTips] = useState([]);
@@ -17,7 +18,12 @@ const Trending = () => {
         <div className="lg:mx-20 mx-5 mt-20">
           {" "}
           <h2 className="font-bold text-center text-4xl pb-8 font-[quickSand] text-green-600">
-            Trending Tips{" "}
+             <Typewriter words={["Trending Tips"]}
+                      loop={0}
+                      cursor
+                      cursorStyle="_"
+                      ></Typewriter>
+            
           </h2>
           <div className="">
             <div className="grid  mx-auto lg:grid-cols-3 grid-cols-1  md:grid-cols-2 space-y-7 lg:space-x-4">
