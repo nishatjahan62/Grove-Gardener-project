@@ -41,7 +41,7 @@ const ShareATip = () => {
   return (
     <div className="pt-20 lg:pt-25 max-w-4xl lg:mx-auto mx-5">
       <div className="w-full p-6  bg-green-50 rounded-xl shadow-2xl">
-        <h2 className="text-center font-bold text-3xl text-green-700 pb-4 ">
+        <h2 className="text-center font-bold text-3xl text-green-700 pb-4 font-[quickSand] ">
           share a garden tip
         </h2>
         <div className="w-full">

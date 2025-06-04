@@ -37,6 +37,9 @@ const MyTips = () => {
 
   return (
     <div className="pt-25 lg:pt-30 lg:mx-20 mx-5 max-h-screen mb-10">
+        <div>  <h2 className="text-center font-bold text-3xl text-green-700 pb-4 font-[quickSand] ">
+        My Tips
+        </h2></div>
       <div className="overflow-x-auto rounded-box border  max-h-screen border-base-content/5 bg-base-100">
         <table className="table">
           {/* head */}

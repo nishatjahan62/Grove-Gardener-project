@@ -8,7 +8,7 @@ const TipDetails = () => {
   const [tip, setTip] = useState(null);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/tip/${id}`)
+    fetch(`http://localhost:3000/tips/${id}`)
       .then((res) => res.json())
       .then((data) => setTip(data))
   }, [id]);
@@ -49,4 +49,4 @@ const TipDetails = () => {
 };
 
 export default TipDetails;
-``;
+
