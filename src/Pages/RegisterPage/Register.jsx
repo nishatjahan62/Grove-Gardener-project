@@ -31,7 +31,7 @@ const Register = () => {
     // Password validation
      const upperCase = /[A-Z]/;
     const lowerCase = /[a-z]/;
-    const specialCharacter=/[!@#$%^&*()_+~`<>?"|:;{}[]]/
+    const specialCharacter=/[!@#$%^&*()_+~`<>?"|:;{}]/
 
     if (password.length < 6) {
       setPasswordError("password  must be at least 6 character");

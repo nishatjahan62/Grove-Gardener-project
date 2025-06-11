@@ -39,38 +39,42 @@ const ShareATip = () => {
       });
   };
   return (
-    <div className="pt-20 lg:pt-25 max-w-4xl lg:mx-auto mx-5">
-      <div className="w-full p-6  bg-green-50 rounded-xl shadow-2xl">
-        <h2 className="text-center font-bold text-3xl text-green-700 pb-4 font-[quickSand] ">
+    <div className="pt-28 lg:pt-30 max-w-4xl lg:mx-auto mx-5">
+      <div className="w-full p-6  bg-green-50 dark:bg-green-100 rounded-xl shadow-2xl border border-green-200">
+        <h2 className="text-center font-bold text-4xl text-green-700 pb-4 font-[quickSand] ">
           share a garden tip
         </h2>
         <div className="w-full">
           <form
-            className="flex flex-col justify-center items-center space-y-3 w-full"
+            className="flex flex-col justify-center items-center space-y-3 w-full  "
             onSubmit={handleSubmit}
             action=""
           >
             <input
+          
               name="topic"
               type="text"
               placeholder="Topic"
-              className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg"
+              className="input w-11/12  h-15 dark:hover:bg-gray-700
+              hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg t"
               required
             />
 
             <input
+         
               name="plantType"
               type="text"
               placeholder="plantType"
-              className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg"
+              className="input w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg dark:hover:bg-gray-700"
               required
             />
             <select
               name="category"
-              className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg"
+              defaultValue=""
+              className="select w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg dark:hover:bg-gray-700"
               required
             >
-            <option value="">Select Category</option>
+            <option value="" disabled>Select Category</option>
               <option value="Composting">Composting</option>
               <option value="Plant Care">Plant Care</option>
               <option value="Vertical Gardening">Vertical Gardening</option>
@@ -82,30 +86,32 @@ const ShareATip = () => {
               name="image"
               type="image URL"
               placeholder="Pant Image"
-              className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600"
+              className="input w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
               required
             />
             <textarea
+            
               name="description"
               type="text"
+              rows='4'
               placeholder="description"
-              className="input w-90 md:w-100 lg:w-160  h-20 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600"
+              className="textarea w-11/12  hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
               required
             />
             <select
-              name="availability"  
-              className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600"
+              name="availability"
+                defaultValue=""  
+              className="select w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
             >
-              <option value="">Select Availability</option>
+              <option value="" disabled>Select Availability</option>
               <option value="Hidden">Hidden</option>
               <option value="Public">Public</option>
            </select>
             <select
-              name="difficulty"
-             
-              className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600"
+              name="difficulty"  defaultValue=""
+              className="select w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
             >
-             <option value="">Select Difficulty</option>
+             <option value="" disabled>Select Difficulty </option>
               <option value="Easy">Easy</option>
               <option value="Medium">Medium</option>
               <option value="Hard">Hard</option>
@@ -113,8 +119,7 @@ const ShareATip = () => {
             <input
               name="userEmail"
               type="text"
-              placeholder="Type here"
-              className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600"
+              className="input w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
               value={user.email}
               readOnly
             />
@@ -122,8 +127,7 @@ const ShareATip = () => {
               name="userName"
               type="text"
               value={user.displayName}
-              placeholder="Type here"
-              className="input w-90 md:w-100 lg:w-160 h-12 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600"
+              className="input w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
               readOnly
             />
             <button type="submit" href="#_" class="rounded relative inline-flex group items-center justify-center px-8 py-2 m-1 cursor-pointer border-b-4 border-l-2 active:border-green-600 active:shadow-none shadow-lg bg-gradient-to-tr from-green-600 to-green-500 border-green-700 text-white font-bold text-lg">

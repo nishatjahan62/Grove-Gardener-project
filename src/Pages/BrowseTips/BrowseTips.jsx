@@ -19,7 +19,7 @@ const BrowseTips = () => {
         </h2></div>
       <div className="mb-5">
         <label  htmlFor="difficulty" className="font-semibold pr-3">Select Difficulty</label>
-        <select className="border-2 rounded-2xl px-2 py-0.5 border-green-600 "
+        <select className="border-2 rounded-2xl px-2 py-0.5 border-green-600 font-[quickSand] "
           name=""
           id="difficulty"
           value={filter}
@@ -56,7 +56,7 @@ const BrowseTips = () => {
                 return 0;
               })
               .map((tip) => (
-                <tr key={tip._id} className="hover:bg-green-50 ">
+                <tr key={tip._id} className="hover:bg-green-50 dark:hover:bg-gray-700 ">
                   <td>
                     <div className="avatar mask mask-squircle w-16 h-16 sm:w-25 sm:h-25">
                       <div className="rounded-lg">
@@ -73,7 +73,7 @@ const BrowseTips = () => {
                   <td className="lg:text-lg font-semibold">{tip.category}</td>
                   <td>
                     <Link to={`/tips/${tip._id}`}>
-                      <button className="px-5">
+                      <button className="px-5 cursor-pointer">
                        <i class="fa-solid fa-eye"></i>
                       </button>{" "}
                     </Link>

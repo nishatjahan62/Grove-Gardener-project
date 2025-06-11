@@ -9,7 +9,7 @@ import "swiper/css/scrollbar";
 const Slider = ({ eventData }) => {
   const slider = eventData.filter((slide) => slide.section === "slider");
   return (
-    <div className="p-5 mx-5 lg:p-8 lg:mx-20 lg:mt-10 md:px-8 px-5 bg-green-100 rounded-2xl border border-green-400 shadow-2xl">
+    <div className="p-5 mx-5 lg:p-8 lg:mx-20 mt-5 lg:mt-10 md:px-8 px-5 bg-green-100 rounded-2xl border border-green-400 shadow-2xl">
       <Swiper
         modules={[Navigation, Pagination, A11y]}
         spaceBetween={1}
@@ -30,7 +30,8 @@ const Slider = ({ eventData }) => {
         <div className=" ">
           {slider.map(({ id, image, title, subtitle, buttonText }) => (
             <SwiperSlide key={id}>
-              <div className="card h-80 bg-base-100 w-104 shadow-lg relative overflow-hidden">
+              <div className="card h-80 bg-base-100 w-104 shadow-lg relative overflow-hidden rounded-2xl 
+              transform duration-200 hover:scale-105 transition-all hover:shadow-green-600">
                 <figure>
                   <img
                     src={image}

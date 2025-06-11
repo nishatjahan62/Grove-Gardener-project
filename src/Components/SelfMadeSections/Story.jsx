@@ -6,6 +6,9 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css/scrollbar";
+import { Fade } from "react-awesome-reveal";
+import { Tooltip } from "react-tooltip";
+import "react-tooltip/dist/react-tooltip.css";
 
 
 
@@ -30,7 +33,10 @@ const Story = ({ storyData }) => {
   };
 
   return (
-    <div className="lg:mt-20 text-center border bg-green-300 border-green-400 px-5 mx-5 mt-10 lg:mx-20 py-10 rounded-2xl">
+  <div>
+       <Fade cascade damping={0.1} triggerOnce>
+    <div className="lg:mt-20 text-center border bg-green-300 border-green-400 px-5 mx-5 mt-10 lg:mx-20 py-10 rounded-2xl shadow-2xl">
+
       <div className="pb-5 space-y-2">
         <h2 className="text-3xl text-center text-green-800 font-bold font-[quickSand]">
           Growing Together
@@ -76,6 +82,7 @@ const Story = ({ storyData }) => {
                   </p>
                   <div className="card-actions">
                     <button
+                    data-tooltip-id="story-tooltip" data-tooltip-content="click to discover the story"
                       onClick={() =>
                         document.getElementById(modalId).showModal()
                       }
@@ -83,6 +90,7 @@ const Story = ({ storyData }) => {
                     >
                       <Button lavel="Unfold the Story" />
                     </button>
+                    <Tooltip id="story-tooltip" place="bottom-right"></Tooltip>
                     <dialog
                       id={modalId}
                       className="modal modal-bottom sm:modal-middle"
@@ -94,7 +102,9 @@ const Story = ({ storyData }) => {
                         <p className="py-4">{story}</p>
                         <div className="modal-action">
                           <form method="dialog">
-                            <button className="cursor-pointer"><Button lavel="close" className="btn"></Button></button> 
+                            <button className="cursor-pointer "><Button  lavel="close" className="btn"></Button>
+                           </button> 
+                           
                           </form>
                         </div>
                       </div>
@@ -106,6 +116,8 @@ const Story = ({ storyData }) => {
           );
         })}
       </Swiper>
+    </div>
+    </Fade>
     </div>
   );
 };

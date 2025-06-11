@@ -9,9 +9,9 @@ import { useLoaderData } from 'react-router';
 const Hero = () => {
      const storyData = useLoaderData();
     return (
-        <div className='lg:pt-25 pt-20 md:pt-20'>
-               <div className="flex justify-center pb-5">
-        <label className="input text-black border-green-500 border-1 rounded-xl  bg-white ">
+        <div className='lg:pt-30 pt-28  md:pt-30  '>
+               <div className="flex justify-center ">
+        <div className=" border flex items-center pl-2 pr-5 lg:pr-20 py-1  gap-2 border-green-400 rounded hover:rounded-2xl hover: focus-within:border-green-600 outline-none focus:outline-none  ">
   <svg className="h-[1em] opacity-50" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <g
       strokeLinejoin="round"
@@ -26,8 +26,9 @@ const Hero = () => {
   </svg>
   <input
               type="text"
-              placeholder="Search gardener"/>
-</label>
+              placeholder="Search gardener"
+              className='outline-none focus:outline-none bg-transparent'/>
+</div>
         </div>
             <Slider eventData={storyData}></Slider>
             <Featured></Featured>

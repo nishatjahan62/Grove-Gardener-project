@@ -2,39 +2,53 @@ import React, { useEffect, useState } from "react";
 import { Fade } from "react-awesome-reveal";
 import { Link } from "react-router";
 import { Typewriter } from "react-simple-typewriter";
+import { Tooltip } from "react-tooltip";
+import "react-tooltip/dist/react-tooltip.css";
 
 const Trending = () => {
   const [tips, setTips] = useState([]);
-
+ 
   useEffect(() => {
     fetch("http://localhost:3000/tips")
       .then((res) => res.json())
       .then((data) => setTips(data))
       .catch((error) => console.error("error tips:", error));
   }, []);
+  
+   const handleLike=(id)=>{
+    fetch(`http://localhost:3000/tips/${id}/like`,{
+      method:"PUT",
+    }).then((res)=>res.json())
+    .then((updateTip)=>{
+const updateTips=tips.map((tip)=>tip._id ===id? updateTip:tip)
+setTips(updateTips)
+    })
+  }
   return (
     <div>
       <div>
         <div className="lg:mx-20 mx-5 mt-20">
           {" "}
           <h2 className="font-bold text-center text-4xl pb-8 font-[quickSand] text-green-600">
-             <Typewriter words={["Trending Tips"]}
-                      loop={0}
-                      cursor
-                      cursorStyle="_"
-                      ></Typewriter>
-            
+            <Typewriter
+              words={["Trending Tips"]}
+              loop={0}
+              cursor
+              cursorStyle="_"
+              typeSpeed={70}
+              deleteSpeed={50}
+              delaySpeed={1000}
+            ></Typewriter>
           </h2>
           <div className="">
             <div className="grid  mx-auto lg:grid-cols-3 grid-cols-1  md:grid-cols-2 space-y-7 lg:space-x-4">
               {tips.map((tip, index) => (
                 <Fade key={tip._id} cascade damping={0.1} triggerOnce>
-                <div key={index}>
-                  <Link to={`/tips/${tip.id}`}>
-                    <div className="card bg-green-200  shadow-sm lg:w-96 lg:h-[480px] ">
+                  <div key={index}>
+                    <div className="card bg-green-200  shadow-xl lg:w-96 lg:h-[480px] dark:shadow-green-200 dark:shadow-md border border-green-400 ">
                       <figure>
                         <img
-                          className="w-full h-70 lg:h-55  "
+                          className="w-full h-70 lg:h-45  "
                           src={tip.image}
                           alt="Shoes"
                         />
@@ -65,16 +79,36 @@ const Trending = () => {
                               </span>
                             </div>
                           </button>
-                          <div className="text-xl "><button className="text-yellow-500"><i class="fa-solid fa-thumbs-up"></i> <span>{tip.totalLiked || 0}</span></button></div>
+                          <div className="text-xl flex justify-between items-center pt-2">
+                            <button 
+                           onClick={()=>handleLike(tip._id)}
+                              data-tooltip-id="my-tooltip"
+                              data-tooltip-content="Click to like this tip!"
+                              className="text-yellow-500 cursor-pointer"
+                            >
+                              <i class="fa-solid fa-thumbs-up"></i>{" "}
+                              <span>{tip.totalLiked || 0}</span>
+                            </button>
+                            <Link to={`/tips/${tip._id}`}>
+                              {" "}
+                              <div ><button 
+                                data-tooltip-id="tipDetails-tooltip"
+                                data-tooltip-content="Click to discover the Tip's details!"
+                                className="text-lg border-b-2 border-b-green-400 cursor-pointer dark:text-black"
+                              >
+                                vew details
+                              </button>{" "}</div>
+                            </Link>
+                          </div>
+                          <Tooltip id="tipDetails-tooltip" place="bottom" />
+                          <Tooltip id="my-tooltip" place="bottom" />
                         </div>
                       </div>
                     </div>
-                  </Link>
-                </div>
+                  </div>
                 </Fade>
               ))}
             </div>
-            
           </div>
         </div>
       </div>

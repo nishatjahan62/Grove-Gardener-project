@@ -1,8 +1,10 @@
 import React from "react";
+import { Fade } from "react-awesome-reveal";
 
 const FAQ = () => {
   return (
-
+<div>
+   <Fade cascade damping={0.1} triggerOnce>
     <div className="lg:pt-20 md:pt-15 pt-10 lg:px-20 px-5 md:px-8">
     
       <div className="bg-green-50 px-5 py-10 rounded-3xl space-y-3 shadow-2xl">
@@ -10,7 +12,7 @@ const FAQ = () => {
         {/* Question-01 */}
         <div
           tabIndex={0}
-          className="bg-base-100 collapse collapse-arrow border border-green-400 rounded-2xl"
+          className="bg-base-100 collapse collapse-arrow border-1 border-green-500 rounded-2xl"
         >
           <input type="checkbox" className="peer" />
           <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black
@@ -32,7 +34,7 @@ const FAQ = () => {
         {/* Question-02*/}
         <div
           tabIndex={0}
-          className="bg-base-100 border-base-300 collapse collapse-arrow border rounded-2xl"
+          className="bg-base-100 collapse collapse-arrow border-1 border-green-500 rounded-2xl"
         >
           <input type="checkbox" className="peer" />
           <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black">
@@ -56,7 +58,7 @@ const FAQ = () => {
         {/* Question-03 */}
         <div
           tabIndex={0}
-          className="bg-base-100 border-base-300 collapse collapse-arrow border rounded-2xl"
+          className="bg-base-100  collapse collapse-arrow border-1 border-green-500 rounded-2xl"
         >
           <input type="checkbox" className="peer" />
           <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black-content">
@@ -78,9 +80,10 @@ const FAQ = () => {
             </div>
           </div>
         </div>
+        {/* Question-04 */}
         <div
           tabIndex={0}
-          className="bg-base-100 border-base-300 collapse collapse-arrow border rounded-2xl"
+          className="bg-base-100 collapse collapse-arrow border-1 border-green-500 rounded-2xl"
         >
           <input type="checkbox" className="peer" />
           <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black ">
@@ -101,9 +104,10 @@ const FAQ = () => {
             </div>
           </div>
         </div>
+        {/* Question-05 */}
         <div
           tabIndex={0}
-          className="bg-base-100 border-base-300 collapse collapse-arrow border rounded-2xl"
+          className="bg-base-100 collapse collapse-arrow border-1 border-green-500 rounded-2xl"
         >
           <input type="checkbox" className="peer" />
           <div className="collapse-title collapse-arrow bg-green-200  text-black-content peer-checked:bg-green-200 peer-checked:text-black ">
@@ -127,6 +131,9 @@ const FAQ = () => {
           </div>
         </div>
       </div>
+ 
+    </div>
+      </Fade>
     </div>
   );
 };

@@ -17,9 +17,22 @@ const MyTips = () => {
 
   // delete Tips
   const handleDelete = (id) => {
-    const alert = window.confirm("Are you sure you want to delete this Tip?");
+    Swal.fire({
+      title: "Want to Delete?",
+      text: "Are you sure you want you want to delete this tip? ",
+      icon: "warning",
+      draggable: true,
+      showCancelButton: true,
 
-    if (alert) {
+      confirmButtonColor:"green",
+      confirmButtonText: "Delete",
+      cancelButtonColor:"red",
+      cancelButtonText: "Cancel",
+      customClass: {
+        confirmButton: "custom-button",
+         cancelButton: "custom-button2",
+      },
+    }).then((result)=>{if (result.isConfirmed) {
       fetch(`http://localhost:3000/tip/${id}`, {
         method: "DELETE",
       })
@@ -29,40 +42,44 @@ const MyTips = () => {
           if (data.deletedCount > 0) {
             const filteredArray = myTips.filter((tip) => tip._id !== id);
             setMyTips(filteredArray);
-           toast.success("Tip deleted successfully ")
+            toast.success("Tip deleted successfully ");
           }
         });
-    }
+    }})
+    
   };
 
   return (
-    <div className="pt-25 lg:pt-30 lg:mx-20 mx-5 max-h-screen mb-10">
-        <div>  <h2 className="text-center font-bold text-3xl text-green-700 pb-4 font-[quickSand] ">
-        My Tips
-        </h2></div>
-      <div className="overflow-x-auto rounded-box border  max-h-screen border-base-content/5 bg-base-100">
-        <table className="table">
-          {/* head */}
-          <thead>
-            <tr className="font-[quickSand] ">
-              <th className="font-bold text-base">Shared Tips</th>
-              <th className="font-bold text-base">Title</th>
-              <th className="font-bold text-base">category</th>
-              <th className="font-bold text-base">availability</th>
-              <th className="font-bold text-base">edit/delete</th>
-            </tr>
-          </thead>
-          <tbody>
-            {myTips?.map((tip, index) => (
-              <TipRows
-                key={tip._id}
-                handleDelete={handleDelete}
-                tip={tip}
-                index={index}
-              ></TipRows>
-            ))}
-          </tbody>
-        </table>
+    <div className="pt-28 lg:pt-30 lg:mx-20 mx-5 max-h-screen mb-10">
+      <div className="bg-green-200  p-5 rounded-2xl">
+        {" "}
+        <h2 className="text-center font-bold text-3xl text-green-700 pb-4 font-[quickSand] ">
+          My Tips
+        </h2>
+        <div className="overflow-x-auto rounded-box border  max-h-screen border-base-content/5 bg-base-100">
+          <table className="table">
+            {/* head */}
+            <thead>
+              <tr className="font-[quickSand] ">
+                <th className="font-bold text-sm sm:text-base"> Tips</th>
+                <th className="font-bold text-sm sm:text-base">Title</th>
+                <th className="font-bold text-sm sm:text-base">category</th>
+                <th className="font-bold text-sm sm:text-base">availability</th>
+                <th className="font-bold text-sm sm:text-base">edit/delete</th>
+              </tr>
+            </thead>
+            <tbody>
+              {myTips?.map((tip, index) => (
+                <TipRows
+                  key={tip._id}
+                  handleDelete={handleDelete}
+                  tip={tip}
+                  index={index}
+                ></TipRows>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );
