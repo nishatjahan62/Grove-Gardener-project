@@ -9,14 +9,14 @@ const Trending = () => {
   const [tips, setTips] = useState([]);
  
   useEffect(() => {
-    fetch("http://localhost:3000/tips")
+    fetch("https://assignment-10-server-sooty-one.vercel.app/tips")
       .then((res) => res.json())
       .then((data) => setTips(data))
       .catch((error) => console.error("error tips:", error));
   }, []);
   
    const handleLike=(id)=>{
-    fetch(`http://localhost:3000/tips/${id}/like`,{
+    fetch(`https://assignment-10-server-sooty-one.vercel.app/tips/${id}/like`,{
       method:"PUT",
     }).then((res)=>res.json())
     .then((updateTip)=>{

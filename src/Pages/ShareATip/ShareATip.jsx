@@ -20,7 +20,7 @@ const ShareATip = () => {
       userName: form.userName.value || "Anonymous",
     };
 
-    fetch("http://localhost:3000/share-tip", {
+    fetch("https://assignment-10-server-sooty-one.vercel.app/share-tip", {
       method: "POST",
       headers: {
         "Content-type": "application/json",
@@ -51,7 +51,6 @@ const ShareATip = () => {
             action=""
           >
             <input
-          
               name="topic"
               type="text"
               placeholder="Topic"
@@ -61,7 +60,6 @@ const ShareATip = () => {
             />
 
             <input
-         
               name="plantType"
               type="text"
               placeholder="plantType"
@@ -74,14 +72,16 @@ const ShareATip = () => {
               className="select w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg dark:hover:bg-gray-700"
               required
             >
-            <option value="" disabled>Select Category</option>
+              <option value="" disabled>
+                Select Category
+              </option>
               <option value="Composting">Composting</option>
               <option value="Plant Care">Plant Care</option>
               <option value="Vertical Gardening">Vertical Gardening</option>
-               <option value="Water Conservation">Water Conservation</option>
-               <option value="Soil Care">Soil Care</option>
-               <option value="Indoor Gardening">Indoor Gardening</option>
-              </select>
+              <option value="Water Conservation">Water Conservation</option>
+              <option value="Soil Care">Soil Care</option>
+              <option value="Indoor Gardening">Indoor Gardening</option>
+            </select>
             <input
               name="image"
               type="image URL"
@@ -90,32 +90,36 @@ const ShareATip = () => {
               required
             />
             <textarea
-            
               name="description"
               type="text"
-              rows='4'
+              rows="4"
               placeholder="description"
               className="textarea w-11/12  hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
               required
             />
             <select
               name="availability"
-                defaultValue=""  
+              defaultValue=""
               className="select w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
             >
-              <option value="" disabled>Select Availability</option>
+              <option value="" disabled>
+                Select Availability
+              </option>
               <option value="Hidden">Hidden</option>
               <option value="Public">Public</option>
-           </select>
+            </select>
             <select
-              name="difficulty"  defaultValue=""
+              name="difficulty"
+              defaultValue=""
               className="select w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
             >
-             <option value="" disabled>Select Difficulty </option>
+              <option value="" disabled>
+                Select Difficulty{" "}
+              </option>
               <option value="Easy">Easy</option>
               <option value="Medium">Medium</option>
               <option value="Hard">Hard</option>
-         </select>
+            </select>
             <input
               name="userEmail"
               type="text"
@@ -130,10 +134,14 @@ const ShareATip = () => {
               className="input w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 dark:hover:bg-gray-700 rounded-lg "
               readOnly
             />
-            <button type="submit" href="#_" class="rounded relative inline-flex group items-center justify-center px-8 py-2 m-1 cursor-pointer border-b-4 border-l-2 active:border-green-600 active:shadow-none shadow-lg bg-gradient-to-tr from-green-600 to-green-500 border-green-700 text-white font-bold text-lg">
-    <span class="absolute w-0 h-0 transition-all duration-300 ease-out bg-white rounded-full group-hover:w-32 group-hover:h-32 opacity-10"></span>
-    <span class="relative font-[quickSand]">submit Tip</span>
-</button>
+            <button
+              type="submit"
+              href="#_"
+              class="rounded relative inline-flex group items-center justify-center px-8 py-2 m-1 cursor-pointer border-b-4 border-l-2 active:border-green-600 active:shadow-none shadow-lg bg-gradient-to-tr from-green-600 to-green-500 border-green-700 text-white font-bold text-lg"
+            >
+              <span class="absolute w-0 h-0 transition-all duration-300 ease-out bg-white rounded-full group-hover:w-32 group-hover:h-32 opacity-10"></span>
+              <span class="relative font-[quickSand]">submit Tip</span>
+            </button>
           </form>
         </div>
       </div>

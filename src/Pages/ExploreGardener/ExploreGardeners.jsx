@@ -6,7 +6,7 @@ const ExploreGardeners = () => {
   const [gardeners, setGardeners] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/explore-gardeners")
+    fetch("https://assignment-10-server-sooty-one.vercel.app/explore-gardeners")
       .then((res) => res.json())
       .then((data) => setGardeners(data))
       .catch((error) => console.error("error gardeners:", error));
@@ -20,7 +20,10 @@ const ExploreGardeners = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 space-y-10 space-x-3 ">
         {gardeners.map((gar, index) => (
-          <div key={index} className="card bg-green-200 shadow-xl dark:shadow-green-200 dark:shadow-sm border border-green-400">
+          <div
+            key={index}
+            className="card bg-green-200 shadow-xl dark:shadow-green-200 dark:shadow-sm border border-green-400"
+          >
             <figure className="h-100 lg:h-50">
               <img src={gar.image} alt="Shoes" />
             </figure>

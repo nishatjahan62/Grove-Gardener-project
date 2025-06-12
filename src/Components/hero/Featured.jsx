@@ -9,7 +9,7 @@ const Featured = () => {
   const [gardeners, setGardeners] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:3000/active-gardeners")
+    fetch("https://assignment-10-server-sooty-one.vercel.app/active-gardeners")
       .then((res) => res.json())
       .then((data) => setGardeners(data))
       .catch((error) => console.error("error gardeners:", error));
@@ -17,7 +17,7 @@ const Featured = () => {
 
   // like handel
    const handleLike=(id)=>{
-    fetch(`http://localhost:3000/gardener/${id}/like`,{
+    fetch(`https://assignment-10-server-sooty-one.vercel.app/gardener/${id}/like`,{
       method:"PUT",
     }).then((res)=>res.json())
     .then((updateTip)=>{

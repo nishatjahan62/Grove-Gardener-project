@@ -6,7 +6,7 @@ const BrowseTips = () => {
   const [filter, setFilter] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:3000/tips")
+    fetch("https://assignment-10-server-sooty-one.vercel.app/tips")
       .then((res) => res.json())
       .then((data) => setTips(data))
       .catch((error) => console.error("error tips:", error));
@@ -14,12 +14,18 @@ const BrowseTips = () => {
 
   return (
     <div className="pt-20 lg:pt-30 lg:mx-20 p-0 px-5 ">
-      <div>  <h2 className="text-center font-bold text-3xl text-green-700 pb-4 font-[quickSand] ">
-        Browse Tips 
-        </h2></div>
+      <div>
+        {" "}
+        <h2 className="text-center font-bold text-3xl text-green-700 pb-4 font-[quickSand] ">
+          Browse Tips
+        </h2>
+      </div>
       <div className="mb-5">
-        <label  htmlFor="difficulty" className="font-semibold pr-3">Select Difficulty</label>
-        <select className="border-2 rounded-2xl px-2 py-0.5 border-green-600 font-[quickSand] "
+        <label htmlFor="difficulty" className="font-semibold pr-3">
+          Select Difficulty
+        </label>
+        <select
+          className="border-2 rounded-2xl px-2 py-0.5 border-green-600 font-[quickSand] "
           name=""
           id="difficulty"
           value={filter}
@@ -56,7 +62,10 @@ const BrowseTips = () => {
                 return 0;
               })
               .map((tip) => (
-                <tr key={tip._id} className="hover:bg-green-50 dark:hover:bg-gray-700 ">
+                <tr
+                  key={tip._id}
+                  className="hover:bg-green-50 dark:hover:bg-gray-700 "
+                >
                   <td>
                     <div className="avatar mask mask-squircle w-16 h-16 sm:w-25 sm:h-25">
                       <div className="rounded-lg">
@@ -74,7 +83,7 @@ const BrowseTips = () => {
                   <td>
                     <Link to={`/tips/${tip._id}`}>
                       <button className="px-5 cursor-pointer">
-                       <i class="fa-solid fa-eye"></i>
+                        <i class="fa-solid fa-eye"></i>
                       </button>{" "}
                     </Link>
                   </td>

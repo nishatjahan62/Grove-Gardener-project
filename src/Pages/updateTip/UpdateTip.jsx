@@ -11,7 +11,7 @@ const UpdateTip = () => {
   const [tip, setTip] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/tips/${id}`)
+    fetch(`https://assignment-10-server-sooty-one.vercel.app/tips/${id}`)
       .then((res) => res.json())
       .then((data) => setTip(data))
       .catch((error) => console.error("error tips:", error));
@@ -44,13 +44,16 @@ const UpdateTip = () => {
       userName: form.userName.value || "Anonymous",
     };
 
-    fetch(`http://localhost:3000/update-tip/${_id}`, {
-      method: "PUT",
-      headers: {
-        "content-type": "application/json",
-      },
-      body: JSON.stringify(updateTip),
-    })
+    fetch(
+      `https://assignment-10-server-sooty-one.vercel.app/update-tip/${_id}`,
+      {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+        },
+        body: JSON.stringify(updateTip),
+      }
+    )
       .then((res) => res.json())
       .then((data) => {
         if (data.modifiedCount > 0) {
@@ -100,21 +103,20 @@ const UpdateTip = () => {
               hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg"
                 required
               />
-        
-                <select
-                  name="category"
-                  defaultValue={category}
-                  className="select w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg dark:hover:bg-gray-700"
-                  required
-                >
-                  <option value="Composting">Composting</option>
-                  <option value="Plant Care">Plant Care</option>
-                  <option value="Vertical Gardening">Vertical Gardening</option>
-                  <option value="Water Conservation">Water Conservation</option>
-                  <option value="Soil Care">Soil Care</option>
-                  <option value="Indoor Gardening">Indoor Gardening</option>
-                </select>
-          
+
+              <select
+                name="category"
+                defaultValue={category}
+                className="select w-11/12 h-15 hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg dark:hover:bg-gray-700"
+                required
+              >
+                <option value="Composting">Composting</option>
+                <option value="Plant Care">Plant Care</option>
+                <option value="Vertical Gardening">Vertical Gardening</option>
+                <option value="Water Conservation">Water Conservation</option>
+                <option value="Soil Care">Soil Care</option>
+                <option value="Indoor Gardening">Indoor Gardening</option>
+              </select>
 
               <input
                 name="image"
@@ -125,32 +127,31 @@ const UpdateTip = () => {
               hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg"
                 required
               />
-              
-                <select
-                  name="availability"
-                  defaultValue={availability}
-                  className="select w-11/12  h-15 dark:hover:bg-gray-700
+
+              <select
+                name="availability"
+                defaultValue={availability}
+                className="select w-11/12  h-15 dark:hover:bg-gray-700
               hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg"
-                >
-                  <option value="Hidden">Hidden</option>
-                  <option value="Public">Public</option>
-                </select>
-          
-            
-                <select
-                  name="difficulty"
-                  defaultValue={difficulty}
-                  className="select w-11/12  h-15 dark:hover:bg-gray-700
+              >
+                <option value="Hidden">Hidden</option>
+                <option value="Public">Public</option>
+              </select>
+
+              <select
+                name="difficulty"
+                defaultValue={difficulty}
+                className="select w-11/12  h-15 dark:hover:bg-gray-700
               hover:bg-green-100 outline-0 focus:outline-0 focus:border-green-600 rounded-lg"
-                >
-                  <option value="Easy">Easy</option>
-                  <option value="Medium">Medium</option>
-                  <option value="Hard">Hard</option>
-                </select>
-           
+              >
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+
               <textarea
                 name="description"
-                rows='4'
+                rows="4"
                 type="text"
                 placeholder="description"
                 defaultValue={description}

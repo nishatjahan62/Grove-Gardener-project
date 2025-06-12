@@ -9,7 +9,9 @@ const MyTips = () => {
   const [myTips, setMyTips] = useState([]);
 
   useEffect(() => {
-    fetch(`http://localhost:3000/my-tip/${user?.email}`)
+    fetch(
+      `https://assignment-10-server-sooty-one.vercel.app/my-tip/${user?.email}`
+    )
       .then((res) => res.json())
       .then((data) => setMyTips(data))
       .catch((error) => console.error("error tips:", error));
@@ -24,28 +26,29 @@ const MyTips = () => {
       draggable: true,
       showCancelButton: true,
 
-      confirmButtonColor:"green",
+      confirmButtonColor: "green",
       confirmButtonText: "Delete",
-      cancelButtonColor:"red",
+      cancelButtonColor: "red",
       cancelButtonText: "Cancel",
       customClass: {
         confirmButton: "custom-button",
-         cancelButton: "custom-button2",
+        cancelButton: "custom-button2",
       },
-    }).then((result)=>{if (result.isConfirmed) {
-      fetch(`http://localhost:3000/tip/${id}`, {
-        method: "DELETE",
-      })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data.deletedCount > 0) {
-            const filteredArray = myTips.filter((tip) => tip._id !== id);
-            setMyTips(filteredArray);
-            toast.success("Tip deleted successfully ");
-          }
-        });
-    }})
-    
+    }).then((result) => {
+      if (result.isConfirmed) {
+        fetch(`https://assignment-10-server-sooty-one.vercel.app/tip/${id}`, {
+          method: "DELETE",
+        })
+          .then((res) => res.json())
+          .then((data) => {
+            if (data.deletedCount > 0) {
+              const filteredArray = myTips.filter((tip) => tip._id !== id);
+              setMyTips(filteredArray);
+              toast.success("Tip deleted successfully ");
+            }
+          });
+      }
+    });
   };
 
   return (
