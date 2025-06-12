@@ -38,7 +38,6 @@ const MyTips = () => {
       })
         .then((res) => res.json())
         .then((data) => {
-          console.log("Delete response:", data);
           if (data.deletedCount > 0) {
             const filteredArray = myTips.filter((tip) => tip._id !== id);
             setMyTips(filteredArray);

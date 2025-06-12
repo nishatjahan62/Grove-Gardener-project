@@ -5,7 +5,7 @@ import Loading from "../Loading/Loading";
 const GardenersDetails = () => {
   const { id } = useParams();
   const [gardener, setGardener] = useState([]);
-  console.log(gardener, id);
+
   useEffect(() => {
     fetch(`http://localhost:3000/gardener/${id}`)
       .then((res) => res.json())

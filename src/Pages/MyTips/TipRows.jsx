@@ -8,7 +8,7 @@ const TipRows = ({ tip,index,handleDelete }) => {
     category,
     availability,
   } = tip;
-  console.log(tip);
+
   return (
     <tr>
         <td className="px-5 px- py-2  whitespace-nowrap">{index+1}</td>
