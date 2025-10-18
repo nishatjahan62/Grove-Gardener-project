@@ -10,8 +10,10 @@ import { Toaster } from "react-hot-toast";
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <Toaster></Toaster>
-    <AuthProvider>
-      <RouterProvider router={Router}></RouterProvider>
-    </AuthProvider>
+  
+      <AuthProvider>
+        <RouterProvider router={Router}></RouterProvider>
+      </AuthProvider>
+   
   </StrictMode>
 );

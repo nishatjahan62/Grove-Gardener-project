@@ -11,7 +11,7 @@ const Home = () => {
   const storyData = useLoaderData();
   return (
     <div>
-      <Hero ></Hero>
+      <Hero></Hero>
       <FAQ></FAQ>
       <Story storyData={storyData}></Story>
     </div>
